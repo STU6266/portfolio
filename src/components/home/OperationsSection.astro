@@ -1,11 +1,7 @@
 ---
 import SectionLabel from "../ui/SectionLabel.astro";
 
-const metrics = [
-  { value: "~25%", label: "reduction in inventory time" },
-  { value: "~15%", label: "fewer shipping errors" },
-  { value: "8+ years", label: "team leadership" },
-];
+import { currentPosition, outcomeSource } from "../../data/experience";
 ---
 
 <section
@@ -24,16 +20,19 @@ const metrics = [
       find the actual cause, remove unnecessary steps and create reliable
       solutions.
     </p>
+    <a class="profile-link" href="/experience">
+      View professional experience
+    </a>
   </div>
   <div class="metrics">
     <dl>
-      {metrics.map(({ value, label }) => (
+      {currentPosition.outcomes.map(({ value, label }) => (
         <div>
           <dt>{value}</dt>
           <dd>{label}</dd>
         </div>
       ))}
     </dl>
-    <p>Percentages are approximate figures from my CV.</p>
+    <p>{outcomeSource}</p>
   </div>
 </section>

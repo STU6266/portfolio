@@ -1,5 +1,15 @@
 import { expect, test as base } from "@playwright/test";
 
+export const staticRoutes = [
+  "/",
+  "/work",
+  "/experience",
+  "/about",
+  "/resume",
+  "/site-engineering",
+  "/404",
+];
+
 type RouteFixtures = { projectRoutes: string[]; publishedRoutes: string[] };
 
 export const test = base.extend<RouteFixtures>({
@@ -19,6 +29,6 @@ export const test = base.extend<RouteFixtures>({
     await use(routes);
   },
   publishedRoutes: async ({ projectRoutes }, use) => {
-    await use(["/", "/work", ...projectRoutes, "/404"]);
+    await use([...staticRoutes, ...projectRoutes]);
   },
 });

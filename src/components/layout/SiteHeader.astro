@@ -8,7 +8,7 @@ const links = site.navigation.map((link) => ({
   current: link.href === path,
   active:
     link.href === path ||
-    (link.section === "work" && path.startsWith("/work/")),
+    (link.includeChildren && path.startsWith(`${link.href}/`)),
 }));
 ---
 

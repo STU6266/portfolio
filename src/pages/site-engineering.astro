@@ -1,0 +1,76 @@
+---
+import PageIntro from "../components/layout/PageIntro.astro";
+import ArchitectureFlow from "../components/projects/ArchitectureFlow.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="How this website is built"
+  description="The architecture, validation, testing and security decisions behind this Astro portfolio."
+>
+  <PageIntro
+    title="How this website is built"
+    description="The portfolio is a small static application with typed content, reusable layouts and browser tests."
+  />
+
+  <div class="container section-space editorial-grid">
+    <div class="editorial-copy">
+      <section aria-labelledby="static-generation">
+        <h2 id="static-generation">Static generation</h2>
+        <p>
+          Astro renders pages to HTML at build time. The content changes when I
+          edit the repository, so a database, authentication and runtime backend
+          services would add maintenance without helping someone read the
+          portfolio. A small TypeScript script handles mobile navigation.
+        </p>
+        <ArchitectureFlow
+          title="From source to browser"
+          steps={[
+            "MDX project files and typed profile data",
+            "Astro content loading and frontmatter validation",
+            "Reusable pages, layouts and components",
+            "Static HTML, CSS and optimized local assets",
+          ]}
+        />
+      </section>
+
+      <section aria-labelledby="structured-content">
+        <h2 id="structured-content">Content and presentation</h2>
+        <p>
+          Strict TypeScript checks component interfaces and data modules.
+          Astro’s project collection uses Zod to validate MDX frontmatter. To
+          add a project, create an MDX entry, fill in its metadata and mark it
+          published. The filename gives it an ID, and the shared route builds
+          its case study without a new route file.
+        </p>
+        <p>
+          Project metadata controls the work lists, featured ordering and media.
+          Astro prepares responsive WebP screenshots at build time. Shared CSS
+          tokens define color, type and spacing, with styles grouped by
+          responsibility.
+        </p>
+      </section>
+
+      <section aria-labelledby="verification">
+        <h2 id="verification">Verification</h2>
+        <p>
+          The validation command checks formatting, lint and types, runs unit
+          tests and builds the site. Playwright tests the production preview,
+          including its navigation, project links and responsive layouts. Axe
+          checks the rendered pages for common accessibility issues.
+        </p>
+      </section>
+    </div>
+
+    <section class="editorial-aside" aria-labelledby="security-decisions">
+      <h2 id="security-decisions">Security</h2>
+      <p>
+        The static output has no authentication or form submission endpoints.
+        Email links hand off to the visitor’s email app. Fonts and project
+        images are served locally. Astro generates CSP hashes for scripts and
+        styles, and the hosting configuration declares additional security
+        headers.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

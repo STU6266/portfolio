@@ -1,11 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect } from "@playwright/test";
 
-import { test } from "../published-routes";
+import { staticRoutes, test } from "../published-routes";
 
 const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-for (const route of ["/", "/work", "/404"]) {
+for (const route of staticRoutes) {
   test(`${route} passes automated WCAG A and AA checks`, async ({ page }) => {
     await page.goto(route);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);

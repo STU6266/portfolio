@@ -1,0 +1,231 @@
+@layer components {
+  .resume {
+    display: grid;
+    gap: var(--space-6);
+    max-inline-size: 63rem;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.5;
+  }
+
+  .resume-heading {
+    border-block-start: 3px solid var(--color-accent);
+    padding-block-start: var(--space-4);
+  }
+
+  .resume-heading h1 {
+    font-size: clamp(2.3rem, 5.2vw, 4.25rem);
+    margin-block-end: var(--space-2);
+  }
+
+  .resume-role {
+    font-weight: 700;
+  }
+
+  .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 0;
+    overflow-wrap: anywhere;
+  }
+
+  .resume-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .resume h2 {
+    font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+    margin-block-end: var(--space-2);
+    border-block-end: 1px solid var(--color-line);
+    padding-block-end: var(--space-1);
+  }
+
+  .resume-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .resume-project-list,
+  .resume .capability-groups--compact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .resume-project-list dt {
+    font-weight: 700;
+  }
+
+  .resume-project-list dd {
+    color: var(--color-muted);
+  }
+
+  .resume .capability-group {
+    border: 0;
+    padding: 0;
+  }
+
+  .experience-timeline--compact {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .experience-timeline--compact .timeline-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: baseline;
+    column-gap: var(--space-3);
+  }
+
+  .experience-timeline--compact .timeline-heading h3 {
+    order: -1;
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  .experience-timeline--compact .timeline-location {
+    justify-self: end;
+  }
+
+  .experience-timeline--compact .timeline-responsibilities,
+  .experience-timeline--compact .timeline-outcomes {
+    margin-block-start: var(--space-1);
+  }
+
+  .resume-languages {
+    margin-block-start: var(--space-4);
+  }
+
+  @media screen and (max-width: 46rem) {
+    .resume-grid,
+    .experience-timeline--compact .timeline-heading {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .experience-timeline--compact .timeline-location {
+      justify-self: start;
+    }
+  }
+
+  @media print {
+    @page resume-sheet {
+      size: A4;
+      margin: 9mm 11mm;
+    }
+
+    /* Print only the résumé content and keep the interactive site chrome on screen. */
+    body:has(.resume) {
+      page: resume-sheet;
+      display: block;
+      min-block-size: 0;
+      background: white;
+      color: #141920;
+    }
+
+    body:has(.resume) :is(.site-header, .site-footer, .skip-link) {
+      display: none;
+    }
+
+    .resume {
+      --color-accent: #1c3e3a;
+      --color-muted: #333;
+      --color-line: #b6b6b6;
+      width: 100%;
+      max-inline-size: none;
+      padding: 0;
+      gap: 3mm;
+      font-size: 10.5pt;
+      line-height: 1.28;
+    }
+
+    .resume-heading {
+      border-block-start-width: 1pt;
+      padding-block-start: 2mm;
+    }
+
+    .resume-heading h1 {
+      font-size: 22pt;
+      margin-block-end: 1mm;
+    }
+
+    .resume-grid {
+      gap: 5mm;
+    }
+
+    .resume h2 {
+      font-size: 12pt;
+      margin-block-end: 1.25mm;
+      padding-block-end: 0.6mm;
+    }
+
+    .resume h3,
+    .resume .timeline-period {
+      font-size: 10.5pt;
+    }
+
+    .resume .profile-meta,
+    .resume .degree-list dd,
+    .resume .credentials-list span,
+    .resume .timeline-location,
+    .resume .timeline-outcomes > p {
+      font-size: 10pt;
+    }
+
+    .resume-contact {
+      margin-block-start: 0.5mm;
+      column-gap: 3mm;
+    }
+
+    .resume-contact a,
+    .resume .evidence-links a {
+      display: inline;
+      min-height: 0;
+    }
+
+    .resume .evidence-links {
+      margin: 0;
+      gap: 0 2mm;
+    }
+
+    .resume-project-list dt,
+    .resume-project-list dd {
+      display: inline;
+    }
+
+    .resume-project-list dt::after {
+      content: " — ";
+    }
+
+    .resume-project-list,
+    .resume .capability-groups--compact,
+    .resume .education-list,
+    .resume .degree-list,
+    .resume .credentials-list,
+    .experience-timeline--compact {
+      gap: 1.4mm;
+    }
+
+    .resume .education-list > div + div {
+      padding-block-start: 1.4mm;
+    }
+
+    .resume .timeline-distinction,
+    .resume .degree-list,
+    .resume-languages {
+      margin-block-start: 1mm;
+    }
+
+    .resume .timeline-entry,
+    .resume .capability-item,
+    .resume .resume-project-list > div,
+    .resume .education-list > div {
+      break-inside: avoid;
+    }
+  }
+}

@@ -1,31 +1,42 @@
 type NavigationLink = {
   label: string;
   href: string;
-  section?: "home" | "work";
+  includeChildren?: boolean;
 };
 
 const email = "stevenkemendics@gmail.com";
 const github = "https://github.com/STU6266";
+const linkedin = "https://www.linkedin.com/in/steven-kemendics";
+
+const navigation: readonly NavigationLink[] = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work", includeChildren: true },
+  { label: "Experience", href: "/experience" },
+  { label: "About", href: "/about" },
+  { label: "Résumé", href: "/resume" },
+];
 
 export const site = {
   name: "Steven Kemendics",
   role: "Junior Software Developer",
   location: "Vienna, Austria",
-  email,
-  github,
-  linkedin: "https://www.linkedin.com/in/steven-kemendics",
-  currentProjectId: "printtune",
-  education: [
-    {
-      label: "Associate Degree",
-      detail: "Software Development · Completed 2026",
-    },
-    { label: "Bachelor’s Degree", detail: "Expected February 2027" },
+  professionalFocus: "Backend systems, APIs and structured data",
+  profile:
+    "My background is in operations and team leadership. I build practical software around structured data, reliable workflows and clear handoffs.",
+  leadershipExperience: "8+ years team leadership",
+  languages: [
+    { name: "German", level: "native" },
+    { name: "English", level: "C1" },
   ],
-  navigation: [
-    { label: "Home", href: "/", section: "home" },
-    { label: "Work", href: "/work", section: "work" },
-    { label: "GitHub", href: github },
-    { label: "Contact", href: `mailto:${email}` },
-  ] satisfies NavigationLink[],
+  contactLinks: [
+    { label: "Email Steven", href: `mailto:${email}`, display: email },
+    { label: "GitHub profile", href: github, display: "github.com/STU6266" },
+    {
+      label: "LinkedIn profile",
+      href: linkedin,
+      display: "linkedin.com/in/steven-kemendics",
+    },
+  ],
+  currentProjectId: "printtune",
+  navigation,
 };

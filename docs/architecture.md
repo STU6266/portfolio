@@ -2,7 +2,7 @@
 
 ## Static generation
 
-Astro renders the homepage and work index at build time. The case-study route uses `getStaticPaths()` to generate one page per published project. `CaseStudyLayout` presents project metadata, screenshot media when present and the MDX body inside `BaseLayout`. The output is HTML, CSS, a bundled navigation script and local assets.
+Astro renders the homepage, work index and personal pages at build time. The case-study route uses `getStaticPaths()` to generate one page per published project. `CaseStudyLayout` presents project metadata, screenshot media when present and the MDX body inside `BaseLayout`. The output is HTML, CSS, a bundled navigation script and local assets.
 
 ## Content and presentation
 
@@ -17,3 +17,9 @@ The central site configuration holds profile facts, contact details, navigation 
 The cascade order is `reset`, `tokens`, `base`, `layout`, `components` and `utilities`. `global.css` establishes that order and imports each stylesheet. Reset normalizes the HTML elements used here. Tokens define color and spacing. Base holds type and focus defaults. Layout defines containers and common arrangements. Navigation, home, projects and shared UI define component styling. Utilities handle skip-link positioning and reduced motion.
 
 The pages and screenshot galleries render in Astro. A responsive menu needs a disclosure button, a media query and click and Escape handlers, which fit in one framework-free script.
+
+## Personal content
+
+`src/config/site.ts` holds the name, profile, languages, navigation and public contact links. `src/data` holds the CV-backed experience, education, learning credentials and capabilities. The homepage reads degree milestones and CV outcomes from those modules. Experience and Résumé share the timeline, education, credential and capability components. The résumé also selects published featured projects directly from the project collection.
+
+Capability evidence uses project IDs and resolves to published case studies. Labels distinguish demonstrated projects from coursework, current learning and planned work. The Home, About and Experience pages provide the context behind the résumé. The site-engineering page reuses the project architecture flow for the build pipeline. The résumé’s print rules live with the other component styles and scope the A4 layout to the résumé.

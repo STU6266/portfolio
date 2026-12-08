@@ -1,0 +1,49 @@
+---
+import { outcomeSource, type ExperienceEntry } from "../../data/experience";
+
+interface Props {
+  entries: readonly ExperienceEntry[];
+  compact?: boolean;
+}
+
+const { entries, compact = false } = Astro.props;
+---
+
+<ol
+  class:list={[
+    "experience-timeline",
+    { "experience-timeline--compact": compact },
+  ]}
+  role="list"
+>
+  {entries.map((entry) => (
+    <li class="timeline-entry">
+      <header class="timeline-heading">
+        <p class="timeline-period">{entry.period}</p>
+        <h3>{entry.employer}</h3>
+        <p class="timeline-role">{entry.role}</p>
+        <p class="timeline-location">{entry.location}</p>
+      </header>
+      <ul class="timeline-responsibilities">
+        {entry.responsibilities.map((responsibility) => (
+          <li>{responsibility}</li>
+        ))}
+      </ul>
+      {entry.distinction && (
+        <p class="timeline-distinction">{entry.distinction}</p>
+      )}
+      {entry.outcomes && (
+        <div class="timeline-outcomes">
+          <ul role="list">
+            {entry.outcomes.map(({ value, label }) => (
+              <li>
+                <strong>{value}</strong> {label}
+              </li>
+            ))}
+          </ul>
+          <p>{outcomeSource}</p>
+        </div>
+      )}
+    </li>
+  ))}
+</ol>

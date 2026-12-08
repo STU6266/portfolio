@@ -1,10 +1,19 @@
 ---
 import { site } from "../../config/site";
+import { university } from "../../data/education";
 
 const facts = [
-  ...site.education,
-  { label: "Experience", detail: "8+ years team leadership" },
-  { label: "Languages", detail: "German C2 · English C1" },
+  ...university.degrees.map(({ name, subject, completion }) => ({
+    label: name,
+    detail: `${subject} · ${completion.status} ${completion.date}`,
+  })),
+  { label: "Experience", detail: site.leadershipExperience },
+  {
+    label: "Languages",
+    detail: site.languages
+      .map(({ name, level }) => `${name} ${level}`)
+      .join(" · "),
+  },
 ];
 ---
 

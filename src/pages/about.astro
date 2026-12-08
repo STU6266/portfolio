@@ -1,0 +1,89 @@
+---
+import PageIntro from "../components/layout/PageIntro.astro";
+import { site } from "../config/site";
+import { university } from "../data/education";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projectPath } from "../lib/projects";
+---
+
+<BaseLayout
+  title="About"
+  description="Steven Kemendics’ path from operations to software and the interests behind his projects."
+>
+  <PageIntro
+    title="About"
+    description={`I’m Steven, a junior software developer based in ${site.location}.`}
+  />
+
+  <div class="container section-space editorial-grid">
+    <div class="editorial-copy">
+      <section aria-labelledby="path-into-software">
+        <h2 id="path-into-software">My path into software</h2>
+        <p>
+          I started studying software development at {university.institution} in{" "}
+          {university.started}. Before that, my work centered on people,
+          inventory and keeping daily operations moving. When something went
+          wrong, I wanted to know where it started and how to keep it from
+          happening again.
+        </p>
+      </section>
+
+      <section aria-labelledby="approach">
+        <h2 id="approach">How I approach problems</h2>
+        <p>
+          I start by understanding the process and the information it depends
+          on. Then I look for a small change I can test. Personal projects give
+          me room to try different approaches and see how a decision affects the
+          rest of the application.
+        </p>
+      </section>
+
+      <section aria-labelledby="what-i-build">
+        <h2 id="what-i-build">What I enjoy building</h2>
+        <p>
+          I’m drawn to backend systems, APIs and tools that make structured
+          information easier to use. I also like building apps that can keep
+          working when a network connection is unavailable.
+        </p>
+      </section>
+
+      <section aria-labelledby="outside-software">
+        <h2 id="outside-software">Outside software</h2>
+        <p>
+          I enjoy 3D printing and tabletop and board games.{" "}
+          <a href={projectPath("filament-finder")}>Filament Finder</a> helps me
+          compare materials, and I’m exploring troubleshooting workflows with{" "}
+          <a href={projectPath("printtune")}>PrintTune</a>. For tabletop play, I
+          built <a href={projectPath("unrealdice")}>unrealDice</a> to reuse dice
+          setups.
+        </p>
+      </section>
+    </div>
+
+    <section class="editorial-aside" aria-labelledby="current-direction">
+      <h2 id="current-direction">Current direction</h2>
+      <p>
+        I’m continuing my Bachelor’s studies and looking for a junior
+        development role where I can learn from a team and contribute to
+        practical software.
+      </p>
+      <ul class="profile-links" role="list">
+        <li>
+          <a class="profile-link" href="/experience">
+            Professional experience
+          </a>
+        </li>
+        <li>
+          <a class="profile-link" href="/resume">
+            View résumé
+          </a>
+        </li>
+        <li>
+          <a class="profile-link" href="/site-engineering">
+            How this website is built
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

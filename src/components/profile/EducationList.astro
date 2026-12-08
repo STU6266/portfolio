@@ -1,0 +1,41 @@
+---
+import { university, vocationalStudy } from "../../data/education";
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class="education-list">
+  <div>
+    <h3>{university.institution}</h3>
+    <p class="profile-meta">Started {university.started}</p>
+    <dl class="degree-list">
+      {university.degrees.map(({ name, subject, completion }) => (
+        <div>
+          <dt>
+            {name} in {subject}
+          </dt>
+          <dd>
+            {completion.status} {completion.date}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <div>
+    <h3>{vocationalStudy.institution}</h3>
+    <p class="profile-meta">{vocationalStudy.period}</p>
+    <p>{vocationalStudy.qualification}</p>
+    <p>{vocationalStudy.subject}</p>
+    {!compact && (
+      <p class="education-coursework">
+        Relevant coursework included{" "}
+        {vocationalStudy.coursework.slice(0, -1).join(", ")} and{" "}
+        {vocationalStudy.coursework.at(-1)}.
+      </p>
+    )}
+  </div>
+</div>

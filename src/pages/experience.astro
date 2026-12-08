@@ -1,0 +1,62 @@
+---
+import { getCollection } from "astro:content";
+import PageIntro from "../components/layout/PageIntro.astro";
+import EducationList from "../components/profile/EducationList.astro";
+import ExperienceTimeline from "../components/profile/ExperienceTimeline.astro";
+import LearningCredentials from "../components/profile/LearningCredentials.astro";
+import TechnicalCapabilities from "../components/profile/TechnicalCapabilities.astro";
+import { experience } from "../data/experience";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPublishedProjects } from "../lib/projects";
+
+const projects = getPublishedProjects(await getCollection("projects"));
+---
+
+<BaseLayout
+  title="Experience"
+  description="Steven Kemendics’ professional experience, education and technical capabilities."
+>
+  <PageIntro
+    title="Experience"
+    description="Team leadership and operational work in Vienna, alongside my studies and software projects."
+  />
+
+  <div class="container section-space experience-grid">
+    <section aria-labelledby="professional-experience">
+      <h2 id="professional-experience">Professional experience</h2>
+      <ExperienceTimeline entries={experience} />
+    </section>
+
+    <div class="profile-sidebar">
+      <section aria-labelledby="operations-and-software">
+        <h2 id="operations-and-software">What I bring to software</h2>
+        <p>
+          Investigating stock discrepancies taught me to trace a problem back to
+          its source. I use the same habit when I validate inputs, debug
+          unexpected results, or document a handoff for someone else.
+        </p>
+      </section>
+
+      <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <EducationList />
+      </section>
+
+      <section aria-labelledby="learning-credentials">
+        <h2 id="learning-credentials">Learning credentials</h2>
+        <p>Completed professional courses.</p>
+        <LearningCredentials />
+      </section>
+    </div>
+  </div>
+
+  <section
+    class="section-space capability-section"
+    aria-labelledby="technical-capabilities"
+  >
+    <div class="container">
+      <h2 id="technical-capabilities">Technical capabilities</h2>
+      <TechnicalCapabilities {projects} />
+    </div>
+  </section>
+</BaseLayout>

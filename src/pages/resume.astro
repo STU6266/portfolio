@@ -1,0 +1,92 @@
+---
+import { getCollection } from "astro:content";
+import EducationList from "../components/profile/EducationList.astro";
+import ExperienceTimeline from "../components/profile/ExperienceTimeline.astro";
+import LearningCredentials from "../components/profile/LearningCredentials.astro";
+import TechnicalCapabilities from "../components/profile/TechnicalCapabilities.astro";
+import { site } from "../config/site";
+import { experience } from "../data/experience";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  getFeaturedProjects,
+  getPublishedProjects,
+  projectPath,
+} from "../lib/projects";
+
+const entries = await getCollection("projects");
+const projects = getPublishedProjects(entries);
+const selected = getFeaturedProjects(entries).slice(0, 3);
+---
+
+<BaseLayout
+  title="Résumé"
+  description="Steven Kemendics’ résumé, including experience, education and selected software projects."
+>
+  <article class="container resume">
+    <header class="resume-heading">
+      <h1>{site.name}</h1>
+      <p class="resume-role">
+        {site.role} · {site.location}
+      </p>
+      <p>{site.professionalFocus}</p>
+      <ul class="resume-contact" aria-label="Contact links" role="list">
+        {site.contactLinks.map(({ display, href }) => (
+          <li>
+            <a {href}>{display}</a>
+          </li>
+        ))}
+      </ul>
+    </header>
+
+    <section aria-labelledby="resume-profile">
+      <h2 id="resume-profile">Profile</h2>
+      <p class="resume-profile">{site.profile}</p>
+    </section>
+
+    <div class="resume-grid">
+      <section aria-labelledby="resume-capabilities">
+        <h2 id="resume-capabilities">Technical capabilities</h2>
+        <TechnicalCapabilities {projects} compact />
+      </section>
+      <section aria-labelledby="resume-projects">
+        <h2 id="resume-projects">Selected projects</h2>
+        <dl class="resume-project-list">
+          {selected.map(({ id, data }) => (
+            <div>
+              <dt>
+                <a href={projectPath(id)}>{data.title}</a>
+              </dt>
+              <dd>{data.summary}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+
+    <section aria-labelledby="resume-experience">
+      <h2 id="resume-experience">Professional experience</h2>
+      <ExperienceTimeline entries={experience} compact />
+    </section>
+
+    <div class="resume-grid">
+      <section aria-labelledby="resume-education">
+        <h2 id="resume-education">Education</h2>
+        <EducationList compact />
+      </section>
+      <div>
+        <section aria-labelledby="resume-credentials">
+          <h2 id="resume-credentials">Learning credentials</h2>
+          <LearningCredentials />
+        </section>
+        <section class="resume-languages" aria-labelledby="resume-languages">
+          <h2 id="resume-languages">Languages</h2>
+          <p>
+            {site.languages
+              .map(({ name, level }) => `${name} — ${level}`)
+              .join(" · ")}
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

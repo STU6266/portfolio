@@ -2,7 +2,7 @@
 
 A portfolio for Steven Kemendics, a junior software developer based in Vienna, Austria. It presents practical software work and the operational experience that informs how Steven approaches it.
 
-**Milestone 2 · Reusable project presentation.** The site has a homepage, a work index with featured and additional projects, five case studies and a custom 404 page. PrintTune is the current focus. unrealDice and Speed Dungeon include screenshots from the live applications.
+**Milestone 3 · Personal and professional presentation.** The site includes five case studies, an experience and capabilities page, About, a printable HTML résumé, and a short explanation of how the site is built. PrintTune is the current homepage focus.
 
 ## Layered Systems
 
@@ -17,7 +17,8 @@ Astro 7 generates static HTML because project content changes at build time. Str
 | `src/pages` and `src/layouts`                      | Routes, page structure and shared document markup               |
 | `src/components`                                   | Navigation, homepage sections and reusable project presentation |
 | `src/content/projects` and `src/content.config.ts` | MDX project entries and validation                              |
-| `src/config` and `src/lib`                         | Profile facts, navigation, project filtering and URLs           |
+| `src/config` and `src/lib`                         | Profile, contact links, navigation, project filtering and URLs  |
+| `src/data`                                         | Experience, education, learning credentials and capabilities    |
 | `src/styles`                                       | Reset, design tokens, layout, components and utilities          |
 | `public`                                           | Favicon and crawler instructions                                |
 | `tests`                                            | Vitest, Playwright and axe checks                               |
@@ -54,7 +55,9 @@ For a production preview, run `npm run build` followed by `npm run preview`. Sto
 
 The filename supplies the case-study route ID. Published entries sort by priority, then by ID. The homepage and Work page use `featured` to select projects, and `site.currentProjectId` selects the homepage focus. Case studies can use a simple architecture flow, one screenshot or a gallery of locally optimized screenshots. See [Adding a project](docs/adding-a-project.md).
 
-Playwright discovers case-study routes in the production build and checks publish behavior, screenshots, navigation, keyboard interaction, links, overflow and the CSP. Axe checks common WCAG A and AA rules on every page and the open mobile menu. Manual keyboard, zoom and screen-reader testing are still part of reviewing accessibility. See [Testing](docs/testing.md).
+Personal content lives in typed data modules shared by the homepage, Experience and Résumé. See [Editing personal content](docs/personal-content.md) for the data locations and where to add the final PDF.
+
+Playwright discovers case-study routes in the production preview and checks publish behavior, screenshots, navigation, keyboard interaction, links, overflow, the CSP and the one-page A4 résumé. Axe checks common WCAG A and AA rules on every page and the open mobile menu. Manual keyboard, zoom and screen-reader testing are still part of reviewing accessibility. See [Testing](docs/testing.md).
 
 Astro generates CSP hashes for bundled scripts and styles. Vercel configuration adds static security headers. The contact links use email, and fonts are delivered from the site origin. See [Security](docs/security.md).
 

@@ -95,19 +95,16 @@ test("mobile disclosure supports keyboard, Escape and navigation", async ({
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(primaryNav).toBeHidden();
 
-  // A mailto selection remains on this document, proving selection closes the disclosure.
+  // Keep this selection on the same document to verify the menu closes and returns focus.
   await toggle.click();
-  const contact = primaryNav.getByRole("link", { name: "Contact" });
-  await expect(contact).toHaveAttribute(
-    "href",
-    "mailto:stevenkemendics@gmail.com",
-  );
-  await contact.evaluate((link) => {
+  const about = primaryNav.getByRole("link", { name: "About" });
+  await expect(about).toHaveAttribute("href", "/about");
+  await about.evaluate((link) => {
     link.addEventListener("click", (event) => event.preventDefault(), {
       once: true,
     });
   });
-  await contact.click();
+  await about.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(toggle).toBeFocused();
 
