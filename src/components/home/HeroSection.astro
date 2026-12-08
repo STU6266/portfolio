@@ -1,0 +1,43 @@
+---
+import ButtonLink from "../ui/ButtonLink.astro";
+import SectionLabel from "../ui/SectionLabel.astro";
+import { site } from "../../config/site";
+
+interface Props {
+  hasFocus?: boolean;
+}
+
+const { hasFocus = false } = Astro.props;
+---
+
+<section class="hero">
+  <div
+    class:list={[
+      "container",
+      "hero-grid",
+      { "hero-grid--with-focus": hasFocus },
+    ]}
+  >
+    <div class="hero-copy">
+      <SectionLabel>
+        {site.role} · {site.location}
+      </SectionLabel>
+      <h1>I build practical software systems for real-world problems.</h1>
+      <p class="hero-summary">
+        Backend, local-first applications and structured tools—built with a
+        focus on reliability, clarity and maintainability.
+      </p>
+      <div class="actions">
+        <ButtonLink href="/work">View selected work</ButtonLink>
+        <ButtonLink href={site.github} variant="secondary">
+          GitHub profile
+        </ButtonLink>
+      </div>
+      <p class="availability">
+        <span aria-hidden="true"></span>Open to junior software development
+        opportunities.
+      </p>
+    </div>
+    <slot />
+  </div>
+</section>

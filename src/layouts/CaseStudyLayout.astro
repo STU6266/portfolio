@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectScreenshot from "../components/projects/ProjectScreenshot.astro";
+import ProjectMeta from "../components/projects/ProjectMeta.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import SectionLabel from "../components/ui/SectionLabel.astro";
+import TechList from "../components/ui/TechList.astro";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">["data"];
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={project.title} description={project.summary}>
+  <header class="page-hero">
+    <div class="container">
+      <a class="back-link" href="/work">
+        All work
+      </a>
+      <SectionLabel>Project case study</SectionLabel>
+      <h1>{project.title}</h1>
+      <p class="page-summary">{project.summary}</p>
+      <div class="actions">
+        {project.links.github && (
+          <ButtonLink href={project.links.github}>
+            {project.links.githubLabel ?? `${project.title} on GitHub`}
+          </ButtonLink>
+        )}
+        {project.links.live && (
+          <ButtonLink href={project.links.live}>
+            Open {project.title}
+          </ButtonLink>
+        )}
+      </div>
+    </div>
+  </header>
+  <div class="container case-grid section-space">
+    <aside class="case-sidebar" aria-labelledby="project-details">
+      <h2 id="project-details">Project details</h2>
+      <ProjectMeta project={project} />
+      <h3>Technology</h3>
+      <TechList items={project.stack} />
+      <h3>What it demonstrates</h3>
+      <ul class="demonstrates">
+        {project.demonstrates.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </aside>
+    <article class="case-content">
+      {project.screenshots && (
+        <section class="project-gallery" aria-labelledby="project-screenshots">
+          <h2 id="project-screenshots">Screenshots</h2>
+          {project.screenshots.map((screenshot) => (
+            <ProjectScreenshot {screenshot} />
+          ))}
+        </section>
+      )}
+      <slot />
+    </article>
+  </div>
+</BaseLayout>

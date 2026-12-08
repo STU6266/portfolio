@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from "astro:content";
+import StatusBadge from "../ui/StatusBadge.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">["data"];
+}
+
+const { project } = Astro.props;
+const facts = [
+  { label: "Role", value: project.role },
+  { label: "Year", value: project.year },
+  { label: "Category", value: project.category },
+];
+---
+
+<dl class="project-meta">
+  <div>
+    <dt>Status</dt>
+    <dd>
+      <StatusBadge status={project.status} label={project.statusLabel} />
+    </dd>
+  </div>
+  {facts.map(({ label, value }) => (
+    <div>
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  ))}
+</dl>

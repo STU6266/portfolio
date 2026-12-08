@@ -1,0 +1,70 @@
+<div class="navigation" data-navigation>
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="primary-navigation"
+    hidden
+  >
+    Menu <span class="menu-icon" aria-hidden="true"></span>
+  </button>
+  <nav id="primary-navigation" aria-label="Primary">
+    <ul class="navigation-links" role="list">
+      <slot />
+    </ul>
+  </nav>
+</div>
+
+<script>
+  const navigation = document.querySelector("[data-navigation]");
+  const toggle = navigation?.querySelector<HTMLButtonElement>(".menu-toggle");
+  const menu = navigation?.querySelector<HTMLElement>("nav");
+
+  if (toggle && menu) {
+    const mobile = window.matchMedia("(max-width: 46rem)");
+
+    function setMenu(open: boolean) {
+      if (!toggle || !menu) return;
+      toggle.setAttribute("aria-expanded", String(open));
+      menu.hidden = mobile.matches && !open;
+    }
+
+    function syncLayout() {
+      if (!toggle || !menu) return;
+      const focusWasInMenu = menu.contains(document.activeElement);
+      const focusWasOnToggle = document.activeElement === toggle;
+      toggle.hidden = !mobile.matches;
+      setMenu(false);
+      if (mobile.matches && focusWasInMenu) toggle.focus();
+      if (!mobile.matches && focusWasOnToggle) menu.querySelector("a")?.focus();
+    }
+
+    // Keep links visible when JavaScript is unavailable. The disclosure is enabled only on mobile.
+    syncLayout();
+    mobile.addEventListener("change", syncLayout);
+    toggle.addEventListener("click", () =>
+      setMenu(toggle.getAttribute("aria-expanded") !== "true"),
+    );
+    navigation?.addEventListener("keydown", (event) => {
+      if (
+        event instanceof KeyboardEvent &&
+        event.key === "Escape" &&
+        mobile.matches &&
+        !menu.hidden
+      ) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    menu.addEventListener("click", (event) => {
+      if (
+        mobile.matches &&
+        event.target instanceof Element &&
+        event.target.closest("a")
+      ) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

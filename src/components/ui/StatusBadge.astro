@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  status: CollectionEntry<"projects">["data"]["status"];
+  label: string;
+}
+
+const { status, label } = Astro.props;
+---
+
+<span
+  class:list={["status-badge", { "status-badge--alpha": status === "alpha" }]}
+>
+  <span aria-hidden="true"></span>
+  {label}
+</span>

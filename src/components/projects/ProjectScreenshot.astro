@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+type Screenshot = NonNullable<
+  CollectionEntry<"projects">["data"]["screenshots"]
+>[number];
+
+interface Props {
+  screenshot: Screenshot;
+  preview?: boolean;
+}
+
+const { screenshot, preview = false } = Astro.props;
+const { src, alt, caption } = screenshot;
+const largestWidth = Math.min(src.width, preview ? 900 : 1320);
+const widths = [360, 540, 720, 900]
+  .filter((width) => width < largestWidth)
+  .concat(largestWidth);
+const sizes = preview
+  ? "(max-width: 46rem) calc(100vw - 3rem), (max-width: 82rem) 38vw, 29rem"
+  : "(max-width: 46rem) calc(100vw - 3rem), (max-width: 70rem) 58vw, 42rem";
+---
+
+<figure class="project-screenshot">
+  <Image
+    {src}
+    {alt}
+    {widths}
+    {sizes}
+    format="webp"
+    loading="lazy"
+    decoding="async"
+  />
+  {!preview && caption && <figcaption>{caption}</figcaption>}
+</figure>

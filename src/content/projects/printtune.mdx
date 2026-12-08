@@ -1,0 +1,84 @@
+---
+title: PrintTune
+summary: A local-first desktop project for organizing FDM printer data and building toward evidence-based troubleshooting.
+category: Desktop / Local AI
+status: alpha
+statusLabel: Alpha / Work in Progress
+year: 2026
+role: Solo project
+featured: true
+priority: 1
+draft: false
+stack:
+  - Electron
+  - React
+  - TypeScript
+  - SQLite
+  - Ajv
+  - Vitest
+demonstrates:
+  - Application architecture
+  - Local-first data management
+  - Validation boundaries
+  - Declarative knowledge packages
+  - Automated testing
+focusSteps:
+  - Printer workspace
+  - Validated local data
+  - Declarative printer knowledge
+links:
+  github: https://github.com/STU6266/PrintTune
+heroVariant: architecture
+accent: accent
+---
+
+import ArchitectureFlow from "../../components/projects/ArchitectureFlow.astro";
+
+## Overview
+
+PrintTune is my ongoing solo project for bringing FDM printer records, configuration and troubleshooting evidence into one local workspace.
+
+## Problem
+
+Investigating a print issue often means comparing information from several places. A useful recommendation depends on knowing what came from the user's printer, what came from reference material and which details are still uncertain.
+
+## Project Scope
+
+**Implemented in the current repository.** The Electron desktop app includes printer workspaces, local SQLite repositories, printer knowledge package installation and validation, and workflows for classifying printers and resolving fields.
+
+**In development.** The project is building on those foundations to support a broader import and troubleshooting workflow. Slicer, filament and calibration data are part of the Alpha direction.
+
+**Planned.** SQLite FTS5 search, deterministic diagnostics and an AI provider backed by Ollama are part of the intended advisory architecture. The interface is intended to give guidance in German by default. These are milestones beyond the desktop and storage features described above.
+
+## My Contribution
+
+I work across the desktop UI, the Electron IPC boundary, the data model and its tests. The solo scope lets me trace a change from the renderer through an application service to the underlying repository.
+
+## Architecture
+
+<ArchitectureFlow
+  title="Implemented printer workspace flow"
+  steps={[
+    "React workspace UI",
+    "Typed preload and Electron IPC",
+    "Printer application services",
+    "Repository interfaces",
+    "Local SQLite storage",
+  ]}
+/>
+
+## Technical Decisions
+
+Application services use repository interfaces to keep persistence separate from workflow logic. Knowledge packages are declarative, and schema validation runs before their content is used by the application.
+
+## Testing
+
+The repository includes Vitest coverage for the printer flows, knowledge package installation and SQLite repositories, along with desktop UI tests. The desktop repository also defines a SQLite compatibility smoke check.
+
+## Safety Boundaries
+
+The Alpha is read-only with respect to printers, firmware, slicer profiles and imported source files. Sending commands or starting prints is outside its scope. Automatic internet research is disabled.
+
+## What I Learned
+
+Keeping printer state, package claims and derived interpretations separate makes it easier to explain where a field value came from and to test how disagreements are resolved.

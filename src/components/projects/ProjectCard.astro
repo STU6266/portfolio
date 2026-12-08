@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { projectPath } from "../../lib/projects";
+import ButtonLink from "../ui/ButtonLink.astro";
+import SectionLabel from "../ui/SectionLabel.astro";
+import StatusBadge from "../ui/StatusBadge.astro";
+import TechList from "../ui/TechList.astro";
+import ProjectScreenshot from "./ProjectScreenshot.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  compact?: boolean;
+}
+
+const { project, compact = false } = Astro.props;
+const {
+  title,
+  status,
+  statusLabel,
+  category,
+  year,
+  summary,
+  stack,
+  accent,
+  role,
+  screenshots,
+} = project.data;
+const screenshot = compact ? undefined : screenshots?.[0];
+---
+
+<article
+  class:list={[
+    "project-card",
+    { "project-card--compact": compact, "project-card--visual": screenshot },
+  ]}
+  data-accent={accent}
+>
+  <div class="project-card-copy">
+    <SectionLabel>
+      {category} · {year}
+    </SectionLabel>
+    <h3>{title}</h3>
+    <p>{summary}</p>
+    <p class="project-card-role">{role}</p>
+    {(compact || screenshot) && (
+      <StatusBadge status={status} label={statusLabel} />
+    )}
+    {compact ? (
+      <a class="project-card-link" href={projectPath(project.id)}>
+        Read the {title} case study
+      </a>
+    ) : (
+      <ButtonLink href={projectPath(project.id)}>
+        Read the {title} case study
+      </ButtonLink>
+    )}
+  </div>
+  {screenshot ? (
+    <div class="project-card-meta">
+      <ProjectScreenshot {screenshot} preview />
+    </div>
+  ) : (
+    !compact && (
+      <div class="project-card-meta">
+        <StatusBadge status={status} label={statusLabel} />
+        <TechList items={stack} />
+      </div>
+    )
+  )}
+</article>

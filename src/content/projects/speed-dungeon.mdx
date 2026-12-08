@@ -1,0 +1,78 @@
+---
+title: Speed Dungeon
+summary: A standalone browser game with three-minute dungeon runs, age-group challenges and a final boss.
+category: Web / Browser Game
+status: live
+statusLabel: Live
+year: 2026
+role: Solo project
+featured: true
+priority: 3
+draft: false
+stack:
+  - JavaScript
+  - HTML
+  - CSS
+  - JSON
+  - Node.js build scripts
+demonstrates:
+  - Browser application state
+  - Timed room transitions
+  - Keyboard and touch controls
+  - Static deployment
+focusSteps:
+  - Select an age group
+  - Clear rooms and gain Power Points
+  - Enter the boss phase when time expires
+links:
+  github: https://github.com/STU6266/speed-dungeon
+  live: https://speed-dungeon.onrender.com
+heroVariant: image
+accent: accent
+screenshots:
+  - src: ../../assets/projects/speed-dungeon-run.png
+    alt: Active Speed Dungeon corridor with lanes, run timer, room count and power points.
+    caption: The corridor opens a three-minute run and keeps the shared run stats visible.
+---
+
+import ArchitectureFlow from "../../components/projects/ArchitectureFlow.astro";
+
+## Overview
+
+Speed Dungeon is a browser game built with vanilla JavaScript, HTML and CSS. The player chooses an age group and earns Power Points by clearing rooms. The run timer lasts three minutes, then the game enters a boss phase.
+
+## Problem
+
+Rooms such as the corridor, number lock, hidden-object hunt and riddle have different rules and inputs. They still need to share a countdown and a consistent definition of progress.
+
+## Project Scope and My Contribution
+
+I built the standalone game loop, room transitions and keyboard and touch controls. I also separated the riddle and hidden-object data by age group and added scripts for a static build and file-level checks.
+
+## Architecture
+
+<ArchitectureFlow
+  title="Browser run loop"
+  steps={[
+    "Age-group selection",
+    "Shared run state and countdown",
+    "Room challenge and points update",
+    "Next room or final boss phase",
+  ]}
+/>
+
+## Technical Decisions
+
+The browser owns the current room, time remaining and points. Riddles and hidden-object content are fetched from static JSON. Keyboard and touch input feed room controls so moving between challenges follows the same game loop on either device. The Render configuration serves the built static files.
+
+## Testing
+
+The repository smoke script checks required files, the standalone script reference and portfolio-relative paths. It is a check on the deployable files. Gameplay and balancing still need to be exercised with a browser.
+
+## Known Limitations
+
+The main script still holds much of the room logic. Persistent scores, richer feedback and further difficulty balancing are listed as possible improvements.
+
+## What I Learned
+
+Keeping run-wide state separate from a room's temporary state helps when changing rooms, resetting a session or making the same action reachable from keyboard and touch controls.

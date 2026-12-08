@@ -1,0 +1,65 @@
+# Steven Kemendics · Developer Portfolio
+
+A portfolio for Steven Kemendics, a junior software developer based in Vienna, Austria. It presents practical software work and the operational experience that informs how Steven approaches it.
+
+**Milestone 2 · Reusable project presentation.** The site has a homepage, a work index with featured and additional projects, five case studies and a custom 404 page. PrintTune is the current focus. unrealDice and Speed Dungeon include screenshots from the live applications.
+
+## Layered Systems
+
+The design connects software boundaries, FDM printing layers and operational workflows. A dark technical hero uses CSS layer lines and a compact PrintTune data flow. Warm content surfaces, a fact strip and project metadata provide a quieter reading area. Manrope and IBM Plex Mono are self-hosted through Astro's Fonts API.
+
+## Architecture
+
+Astro 7 generates static HTML because project content changes at build time. Strict TypeScript checks component props and collection types. MDX combines authored case-study text with Astro components where a structured visual helps. Custom layered CSS keeps design tokens and layout rules inspectable. A small TypeScript script handles the mobile menu.
+
+| Path                                               | Responsibility                                                  |
+| -------------------------------------------------- | --------------------------------------------------------------- |
+| `src/pages` and `src/layouts`                      | Routes, page structure and shared document markup               |
+| `src/components`                                   | Navigation, homepage sections and reusable project presentation |
+| `src/content/projects` and `src/content.config.ts` | MDX project entries and validation                              |
+| `src/config` and `src/lib`                         | Profile facts, navigation, project filtering and URLs           |
+| `src/styles`                                       | Reset, design tokens, layout, components and utilities          |
+| `public`                                           | Favicon and crawler instructions                                |
+| `tests`                                            | Vitest, Playwright and axe checks                               |
+| `docs`                                             | Architecture, authoring, validation, security and decisions     |
+
+## Local setup
+
+Use Node.js 26 and npm. The npm lockfile pins the dependency tree.
+
+```sh
+nvm install
+nvm use
+npm ci
+npm exec -- playwright install chromium
+npm run dev
+```
+
+For a production preview, run `npm run build` followed by `npm run preview`. Stop any preview using port 4321 before running the browser suite.
+
+| Command                | Purpose                                        |
+| ---------------------- | ---------------------------------------------- |
+| `npm run dev`          | Start the development server                   |
+| `npm run build`        | Generate static files in `dist/`               |
+| `npm run preview`      | Serve the generated build                      |
+| `npm run check`        | Run Astro and TypeScript diagnostics           |
+| `npm run lint`         | Run ESLint                                     |
+| `npm run format`       | Apply Prettier                                 |
+| `npm run format:check` | Check formatting                               |
+| `npm run test:unit`    | Run pure project-helper tests                  |
+| `npm run test:browser` | Test an existing production build              |
+| `npm run validate`     | Run all checks, build once and test the result |
+
+## Content and quality
+
+The filename supplies the case-study route ID. Published entries sort by priority, then by ID. The homepage and Work page use `featured` to select projects, and `site.currentProjectId` selects the homepage focus. Case studies can use a simple architecture flow, one screenshot or a gallery of locally optimized screenshots. See [Adding a project](docs/adding-a-project.md).
+
+Playwright discovers case-study routes in the production build and checks publish behavior, screenshots, navigation, keyboard interaction, links, overflow and the CSP. Axe checks common WCAG A and AA rules on every page and the open mobile menu. Manual keyboard, zoom and screen-reader testing are still part of reviewing accessibility. See [Testing](docs/testing.md).
+
+Astro generates CSP hashes for bundled scripts and styles. Vercel configuration adds static security headers. The contact links use email, and fonts are delivered from the site origin. See [Security](docs/security.md).
+
+## Deployment and remaining work
+
+GitHub Actions runs validation for pull requests and pushes to `main`. Vercel is intended to serve `dist/` through a separate GitHub integration. After connecting hosting, verify the custom 404 response and response headers on the deployed site. A final domain and deployment metadata are future work. Handcrafted Haven links to the original portfolio write-up because its standalone repository is unavailable publicly.
+
+See [Architecture](docs/architecture.md) and [Decision records](docs/decisions/001-use-astro.md) for the reasoning behind the foundation.

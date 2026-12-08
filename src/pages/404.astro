@@ -1,0 +1,22 @@
+---
+import ButtonLink from "../components/ui/ButtonLink.astro";
+import SectionLabel from "../components/ui/SectionLabel.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The requested page could not be found."
+>
+  <section class="container section-space error-page">
+    <SectionLabel>Error 404</SectionLabel>
+    <h1>Page not found</h1>
+    <p>The page may have moved or the address may be incorrect.</p>
+    <div class="actions">
+      <ButtonLink href="/">Go to homepage</ButtonLink>
+      <ButtonLink href="/work" variant="secondary">
+        Browse work
+      </ButtonLink>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import { site } from "../../config/site";
+import MobileNavigation from "./MobileNavigation.astro";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = site.navigation.map((link) => ({
+  ...link,
+  current: link.href === path,
+  active:
+    link.href === path ||
+    (link.section === "work" && path.startsWith("/work/")),
+}));
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="/">
+      <span class="layer-mark" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      {site.name}
+    </a>
+    <MobileNavigation>
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            aria-current={link.current ? "page" : undefined}
+            class:list={{ active: link.active }}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </MobileNavigation>
+  </div>
+</header>

@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { projectPath } from "../../lib/projects";
+import SectionLabel from "../ui/SectionLabel.astro";
+import StatusBadge from "../ui/StatusBadge.astro";
+import TechList from "../ui/TechList.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, summary, status, statusLabel, stack, focusSteps } = project.data;
+---
+
+<aside class="focus-panel" aria-labelledby="current-project-title">
+  <div class="focus-top">
+    <SectionLabel>Current focus</SectionLabel>
+  </div>
+  <div class="focus-body">
+    <h2 id="current-project-title">{title}</h2>
+    <p>{summary}</p>
+    {focusSteps && (
+      <ol class="focus-flow" role="list" aria-label="Project workflow">
+        {focusSteps.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+    )}
+    <TechList items={stack.slice(0, 5)} />
+  </div>
+  <div class="focus-footer">
+    <StatusBadge status={status} label={statusLabel} />
+    <a href={projectPath(project.id)}>View case study</a>
+  </div>
+</aside>

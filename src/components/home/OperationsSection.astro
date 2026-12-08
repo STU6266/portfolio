@@ -1,0 +1,39 @@
+---
+import SectionLabel from "../ui/SectionLabel.astro";
+
+const metrics = [
+  { value: "~25%", label: "reduction in inventory time" },
+  { value: "~15%", label: "fewer shipping errors" },
+  { value: "8+ years", label: "team leadership" },
+];
+---
+
+<section
+  class="container section-space operations"
+  aria-labelledby="operations-title"
+>
+  <div>
+    <SectionLabel>Background</SectionLabel>
+    <h2 id="operations-title">From operations to software</h2>
+    <p>
+      Before writing software, I spent years coordinating people, inventory,
+      orders and daily workflows.
+    </p>
+    <p>
+      That experience still influences how I build: understand the real process,
+      find the actual cause, remove unnecessary steps and create reliable
+      solutions.
+    </p>
+  </div>
+  <div class="metrics">
+    <dl>
+      {metrics.map(({ value, label }) => (
+        <div>
+          <dt>{value}</dt>
+          <dd>{label}</dd>
+        </div>
+      ))}
+    </dl>
+    <p>Percentages are approximate figures from my CV.</p>
+  </div>
+</section>

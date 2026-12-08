@@ -1,0 +1,38 @@
+---
+title: Filament Finder
+summary: An earlier data-oriented tool for browsing 3D-printing filament, with a separate relational schema design.
+category: Web / Data Tool
+status: completed
+statusLabel: Earlier project
+year: 2026
+role: Solo project
+featured: false
+priority: 5
+draft: false
+stack:
+  - JavaScript
+  - Express
+  - EJS
+  - JSON
+  - MySQL schema design
+demonstrates:
+  - Structured catalog data
+  - Client-side filtering
+  - Relational data modeling
+links:
+  github: https://github.com/STU6266/portfolio-pro/blob/main/public/js/filament.js
+  githubLabel: Filament Finder source on GitHub
+heroVariant: architecture
+---
+
+## Overview
+
+I added Filament Finder to my earlier portfolio to explore how material and product information could be organized and filtered. The client reads a JSON catalog and filters entries by material, brand and color.
+
+## Application and Schema
+
+The earlier Express app includes an add-entry form with a live preview and a route that validates and saves the entry to the JSON file. The application reads and writes that file. A [separate MySQL schema](https://github.com/STU6266/portfolio-pro/blob/main/db/filamanet_mysql_schema.sql) models reusable material records and filament products linked by a foreign key.
+
+## What I Learned
+
+Filtering exposed which fields needed consistent names and formats. Designing the relational model separately helped me see which information belonged to the material and which belonged to an individual product.

@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+import ProjectCard from "../../components/projects/ProjectCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedProjects } from "../../lib/projects";
+
+const projects = getPublishedProjects(await getCollection("projects"));
+const featured = projects.filter(({ data }) => data.featured);
+const additional = projects.filter(({ data }) => !data.featured);
+---
+
+<BaseLayout
+  title="Work"
+  description="Software project case studies by Steven Kemendics."
+>
+  <header class="page-hero">
+    <div class="container">
+      <h1>Work</h1>
+      <p class="page-summary">
+        Case studies and engineering decisions from my work, with a focus on
+        backend systems, APIs, structured data and local-first applications.
+      </p>
+    </div>
+  </header>
+  {featured.length > 0 && (
+    <section
+      class="container section-space"
+      aria-labelledby="featured-work-title"
+    >
+      <h2 id="featured-work-title">Featured work</h2>
+      <div class="project-list">
+        {featured.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    </section>
+  )}
+  {additional.length > 0 && (
+    <section
+      class="additional-work section-space"
+      aria-labelledby="additional-work-title"
+    >
+      <div class="container">
+        <h2 id="additional-work-title">Additional work</h2>
+        <div class="project-list project-list--compact">
+          {additional.map((project) => (
+            <ProjectCard project={project} compact />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

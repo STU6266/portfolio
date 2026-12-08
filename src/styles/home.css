@@ -1,0 +1,179 @@
+@layer components {
+  .hero {
+    border-block-start: 2px solid var(--color-accent);
+  }
+  .hero-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding-block: clamp(3.5rem, 7.5vw, 7.5rem);
+  }
+  .hero-grid--with-focus {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+  .hero h1 {
+    max-inline-size: 14ch;
+    margin-block: var(--space-4) var(--space-5);
+  }
+  .hero-summary {
+    max-inline-size: 34rem;
+  }
+  .availability {
+    margin-block-start: var(--space-5);
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    color: var(--color-dark-muted);
+    font-size: 0.875rem;
+  }
+  .availability > span {
+    color: var(--color-dark-accent);
+  }
+  .focus-panel {
+    border: 1px solid var(--color-dark-line);
+    border-block-start: 2px solid var(--color-dark-accent);
+    background: var(--color-dark-elevated);
+    border-radius: var(--radius);
+  }
+  .focus-top,
+  .focus-body,
+  .focus-footer {
+    padding-inline: clamp(1rem, 2.4vw, 1.75rem);
+  }
+  .focus-top,
+  .focus-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .focus-top {
+    min-height: 3.15rem;
+    border-block-end: 1px solid var(--color-dark-line);
+  }
+  .focus-body {
+    padding-block: var(--space-5);
+  }
+  .focus-body > p {
+    color: var(--color-dark-muted);
+    margin-block-start: var(--space-2);
+  }
+  .focus-body > .tech-list {
+    margin-block-start: var(--space-4);
+  }
+  .focus-flow {
+    list-style: none;
+    margin-block: var(--space-5);
+    padding-inline-start: var(--space-2);
+  }
+  .focus-flow li {
+    position: relative;
+    padding: var(--space-2) var(--space-4);
+    border-inline-start: 1px solid #627b7c;
+    font: 400 0.875rem/1.5 var(--font-plex-mono, monospace);
+  }
+  .focus-flow li::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 3px) auto auto -4px;
+    inline-size: 7px;
+    block-size: 7px;
+    background: var(--color-dark-accent);
+  }
+  .focus-footer {
+    border-block-start: 1px solid var(--color-dark-line);
+    padding-block: var(--space-2);
+  }
+  .focus-body .tech-list li {
+    border-color: var(--color-dark-line);
+    color: var(--color-dark-muted);
+  }
+  @media (max-width: 58rem) {
+    .hero-grid--with-focus {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .focus-panel {
+      max-inline-size: var(--reading-width);
+    }
+  }
+
+  .facts {
+    background: var(--color-surface-muted);
+    border-block-end: 1px solid var(--color-line);
+  }
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .facts-grid > div {
+    padding: var(--space-5) var(--space-4);
+    border-inline-start: 1px solid var(--color-line);
+  }
+  .facts-grid > div:last-child {
+    border-inline-end: 1px solid var(--color-line);
+  }
+  @media (max-width: 58rem) {
+    .facts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .facts-grid > div:nth-child(even) {
+      border-inline-end: 1px solid var(--color-line);
+    }
+    .facts-grid > div:nth-child(n + 3) {
+      border-block-start: 1px solid var(--color-line);
+    }
+  }
+  @media (max-width: 26rem) {
+    .facts-grid > div {
+      padding: var(--space-3);
+    }
+    .facts-grid dd {
+      font-size: 0.9rem;
+    }
+  }
+
+  .operations {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: end;
+  }
+  .operations h2 {
+    margin-block: var(--space-2) var(--space-4);
+  }
+  .operations h2 ~ p {
+    color: var(--color-muted);
+    margin-block-start: var(--space-3);
+  }
+  .metrics {
+    border-block-start: 1px solid var(--color-line);
+  }
+  .metrics dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .metrics dl > div {
+    padding: var(--space-4) var(--space-3);
+    border-inline-start: 1px solid var(--color-line);
+  }
+  .metrics dl > div:last-child {
+    border-inline-end: 1px solid var(--color-line);
+  }
+  .metrics dt {
+    color: var(--color-accent);
+    font-size: clamp(1.2rem, 2.5vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+  .metrics dd,
+  .metrics > p {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    line-height: 1.5;
+  }
+  .metrics > p {
+    border-block-start: 1px solid var(--color-line);
+    padding-block-start: var(--space-3);
+  }
+}

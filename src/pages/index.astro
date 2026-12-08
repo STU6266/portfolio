@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import CurrentFocus from "../components/home/CurrentFocus.astro";
+import FactStrip from "../components/home/FactStrip.astro";
+import HeroSection from "../components/home/HeroSection.astro";
+import OperationsSection from "../components/home/OperationsSection.astro";
+import ProjectCard from "../components/projects/ProjectCard.astro";
+import { site } from "../config/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { findPublishedProject, getFeaturedProjects } from "../lib/projects";
+
+const projects = await getCollection("projects");
+const featured = getFeaturedProjects(projects);
+const current = findPublishedProject(projects, site.currentProjectId);
+---
+
+<BaseLayout description="Steven Kemendics, junior software developer in Vienna, Austria, focused on backend systems, structured data and local-first applications.">
+  <HeroSection hasFocus={Boolean(current)}>
+    {current && <CurrentFocus project={current} />}
+  </HeroSection>
+  <FactStrip />
+  <OperationsSection />
+  {featured.length > 0 && (
+    <section
+      class="selected-work section-space"
+      aria-labelledby="selected-work-title"
+    >
+      <div class="container">
+        <h2 id="selected-work-title">Selected work</h2>
+        <div class="project-list">
+          {featured.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

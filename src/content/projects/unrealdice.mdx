@@ -1,0 +1,84 @@
+---
+title: unrealDice
+summary: A local-first tabletop dice app with reusable groups, roll history and validated JSON backups.
+category: Web / Progressive Web App
+status: live
+statusLabel: Live
+year: 2026
+role: Solo project
+featured: true
+priority: 2
+draft: false
+stack:
+  - React
+  - TypeScript
+  - Vite
+  - React Router
+  - Service Worker
+  - Browser Storage
+  - Vitest
+demonstrates:
+  - Domain logic outside the UI
+  - Local persistence and validated backups
+  - Offline application design
+focusSteps:
+  - Create or copy a dice group
+  - Roll a set or combination
+  - Save history locally
+links:
+  github: https://github.com/STU6266/unreal-dice
+  live: https://unrealdice.onrender.com
+heroVariant: gallery
+accent: brand
+screenshots:
+  - src: ../../assets/projects/unrealdice-home.png
+    alt: unrealDice dashboard with actions for Quick Start, saved groups, backup import and installation.
+    caption: The dashboard gives direct access to play, group management and backups.
+  - src: ../../assets/projects/unrealdice-quick-start.png
+    alt: Quick Start lists reusable dice templates with Play and Copy actions for each group.
+    caption: A built-in group can be played as-is or copied as an editable group.
+---
+
+import ArchitectureFlow from "../../components/projects/ArchitectureFlow.astro";
+
+## Overview
+
+unrealDice is a React and TypeScript progressive web app for organizing tabletop dice. A group can contain numeric or symbol dice, modifiers and reusable combinations.
+
+## Problem
+
+A game can use the same sets of dice across many turns or sessions. Saving a group avoids rebuilding those sets each time, and roll history gives players a way to revisit earlier results.
+
+## Project Scope and My Contribution
+
+I built the group editor, play flow, history and JSON backup tools. I organized the interface into routes and kept dice behavior and validation in TypeScript modules that can run independently of React.
+
+## Architecture
+
+<ArchitectureFlow
+  title="From a roll to local history"
+  steps={[
+    "Play screen and React state",
+    "Dice and modifier calculation",
+    "Roll history service",
+    "Browser local storage",
+  ]}
+/>
+
+## Technical Decisions
+
+I chose local-first storage so saved groups are available at the table without an account or a server round trip. The production service worker caches the app shell for offline use after the app has loaded. React screens handle interaction, domain modules handle rolls and validation, and services read and write browser storage.
+
+A JSON export gives users a portable copy of their saved groups. The import flow validates the backup and assigns fresh IDs to imported records so existing groups are preserved.
+
+## Testing
+
+The repository includes Vitest tests for dice calculations, persistence, roll history and backup validation. Its manual checklist covers built-app installation and offline behavior.
+
+## Known Limitations
+
+Data is tied to the browser profile and site origin. Clearing site data or moving to a different device can leave the user without their groups unless they exported a backup. Offline access depends on the production app shell being cached first.
+
+## What I Learned
+
+Backup and recovery shape the product as much as the main interaction. Separating storage and validation from the interface makes it easier to test what happens when incoming data is incomplete or invalid.

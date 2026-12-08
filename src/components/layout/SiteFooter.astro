@@ -1,0 +1,27 @@
+---
+import { site } from "../../config/site";
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-name">{site.name}</p>
+      <p>
+        {site.role} · {site.location}
+      </p>
+    </div>
+    <nav aria-label="Contact and profiles">
+      <ul role="list">
+        <li>
+          <a href={`mailto:${site.email}`}>Email Steven</a>
+        </li>
+        <li>
+          <a href={site.github}>GitHub profile</a>
+        </li>
+        <li>
+          <a href={site.linkedin}>LinkedIn profile</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</footer>

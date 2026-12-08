@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  steps: readonly string[];
+}
+
+const { title, steps } = Astro.props;
+---
+
+<figure class="architecture-flow">
+  <figcaption class="section-label">{title}</figcaption>
+  <ol>
+    {steps.map((step) => (
+      <li>{step}</li>
+    ))}
+  </ol>
+</figure>
