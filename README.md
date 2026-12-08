@@ -2,9 +2,9 @@
 
 A portfolio for Steven Kemendics, a junior software developer based in Vienna, Austria. It presents practical software work and the operational experience that informs how Steven approaches it.
 
-The GitHub repository is [STU6266/portfolio](https://github.com/STU6266/portfolio).
+[Live portfolio](https://portfolio-2a6d.onrender.com/) · [Site Engineering](https://portfolio-2a6d.onrender.com/site-engineering/) · [GitHub repository](https://github.com/STU6266/portfolio)
 
-**Milestone 4 · Initial release review.** The site includes five case studies, Experience and technical capabilities, About, a printable HTML résumé, and a short explanation of how the site is built. PrintTune is the current homepage focus.
+The site includes five case studies, Experience and technical capabilities, About, a printable HTML résumé, and a short explanation of how the site is built. PrintTune is the current homepage focus.
 
 ## Layered Systems
 
@@ -62,13 +62,13 @@ Personal content lives in typed data modules shared by the homepage, Experience 
 
 Playwright runs the full behavioral and axe suite in Chromium, smoke tests in Chromium, Firefox and WebKit, and five visual comparisons. Lighthouse CI checks representative routes with a local transfer budget. The browser suite verifies the one-page A4 résumé, including when a downloadable PDF is unavailable. See [Testing](docs/testing.md).
 
-Astro generates CSP hashes for bundled scripts and styles. Vercel configuration adds static security headers. The contact links use email, and fonts are delivered from the site origin. See [Security](docs/security.md).
+Astro generates CSP hashes for bundled scripts and styles, and the production Render site serves additional HTTP security headers. The contact links use email, and fonts are delivered from the site origin. See [Security](docs/security.md).
 
-## Deployment and remaining work
+## Deployment
 
-The GitHub Actions workflow is configured to run validation and Lighthouse CI for pull requests and pushes to `main`. To set up hosting, connect the repository to Vercel, use the Astro preset with Node 26 and serve the `dist/` output from `npm run build`. Set `SITE_URL` to the verified HTTPS origin in the production environment. An unset `SITE_URL` leaves canonicals, absolute social image URLs and the sitemap out of the build.
+GitHub Actions runs validation and Lighthouse CI for pull requests and pushes to `main`. Production is a Render Static Site that serves the generated `dist/` directory. See [Deployment](docs/deployment.md) for the build settings, environment variables, live checks and redirects from the legacy Express site.
 
-Follow the [Release checklist](docs/release-checklist.md) for the approved résumé PDF, hosted headers and remaining manual tests. Handcrafted Haven links to the original portfolio write-up because its standalone repository is unavailable publicly.
+See the [Release checklist](docs/release-checklist.md) for the remaining manual reviews and résumé PDF approval. Handcrafted Haven links to the original portfolio write-up because its standalone repository is unavailable publicly.
 
 ## License and content rights
 
