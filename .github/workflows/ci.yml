@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
     steps:
@@ -22,5 +22,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm exec -- playwright install --with-deps chromium
+      - run: npm exec -- playwright install --with-deps chromium firefox webkit
       - run: npm run validate
+
+      - run: npm exec --yes --package=@lhci/cli@0.16.1 -- lhci autorun --config=./lighthouserc.json

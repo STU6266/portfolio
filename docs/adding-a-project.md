@@ -25,7 +25,7 @@ screenshots:
     caption: The dashboard gives access to saved reports and exports.
 ```
 
-Astro reads dimensions from the source image and builds responsive WebP files. The markup reserves the image's aspect ratio and lazy loads each screenshot.
+Astro reads dimensions from the source image and builds responsive WebP files. The markup reserves the image's aspect ratio and prioritizes the first case-study screenshot. Card previews and subsequent gallery images load lazily.
 
 ## Architecture flows
 

@@ -33,10 +33,13 @@ const { hasFocus = false } = Astro.props;
           Résumé
         </ButtonLink>
       </div>
-      <p class="availability">
-        <span aria-hidden="true"></span>Open to junior software development
-        opportunities.
-      </p>
+      <div class="hero-contact">
+        <p class="availability">
+          <span aria-hidden="true"></span>Open to junior software development
+          opportunities.
+        </p>
+        <a href={site.emailLink.href}>{site.emailLink.label}</a>
+      </div>
     </div>
     <slot />
   </div>

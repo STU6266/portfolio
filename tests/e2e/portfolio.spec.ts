@@ -147,7 +147,7 @@ test("unknown routes return the custom 404 with a way back home", async ({
   await expect(page).toHaveURL("/");
 });
 
-for (const width of [360, 390, 768, 1024, 1440]) {
+for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
   test(`all pages fit a ${width}px viewport`, async ({
     page,
     publishedRoutes,
@@ -347,10 +347,15 @@ test("image and gallery screenshots load optimized responsive assets under CSP",
       .getByRole("region", { name: "Screenshots" })
       .getByRole("img");
     await expect(screenshots).toHaveCount(count);
-    for (const image of await screenshots.all()) {
+    for (const [index, image] of (await screenshots.all()).entries()) {
       await image.scrollIntoViewIfNeeded();
       await expect(image).toHaveAttribute("alt", /\S/);
-      await expect(image).toHaveAttribute("loading", "lazy");
+      await expect(image).toHaveAttribute(
+        "loading",
+        index === 0 ? "eager" : "lazy",
+      );
+      if (index === 0)
+        await expect(image).toHaveAttribute("fetchpriority", "high");
       await expect(image).toHaveAttribute("srcset", /\.webp\s+\d+w,/);
       await expect(image).toHaveAttribute("sizes", /vw/);
       await expect(image).toHaveAttribute("width", /^[1-9]\d*$/);

@@ -2,7 +2,9 @@
 
 A portfolio for Steven Kemendics, a junior software developer based in Vienna, Austria. It presents practical software work and the operational experience that informs how Steven approaches it.
 
-**Milestone 3 · Personal and professional presentation.** The site includes five case studies, an experience and capabilities page, About, a printable HTML résumé, and a short explanation of how the site is built. PrintTune is the current homepage focus.
+The GitHub repository is [STU6266/portfolio](https://github.com/STU6266/portfolio).
+
+**Milestone 4 · Initial release review.** The site includes five case studies, Experience and technical capabilities, About, a printable HTML résumé, and a short explanation of how the site is built. PrintTune is the current homepage focus.
 
 ## Layered Systems
 
@@ -32,24 +34,25 @@ Use Node.js 26 and npm. The npm lockfile pins the dependency tree.
 nvm install
 nvm use
 npm ci
-npm exec -- playwright install chromium
+npm exec -- playwright install chromium firefox webkit
 npm run dev
 ```
 
 For a production preview, run `npm run build` followed by `npm run preview`. Stop any preview using port 4321 before running the browser suite.
 
-| Command                | Purpose                                        |
-| ---------------------- | ---------------------------------------------- |
-| `npm run dev`          | Start the development server                   |
-| `npm run build`        | Generate static files in `dist/`               |
-| `npm run preview`      | Serve the generated build                      |
-| `npm run check`        | Run Astro and TypeScript diagnostics           |
-| `npm run lint`         | Run ESLint                                     |
-| `npm run format`       | Apply Prettier                                 |
-| `npm run format:check` | Check formatting                               |
-| `npm run test:unit`    | Run pure project-helper tests                  |
-| `npm run test:browser` | Test an existing production build              |
-| `npm run validate`     | Run all checks, build once and test the result |
+| Command                | Purpose                                                     |
+| ---------------------- | ----------------------------------------------------------- |
+| `npm run dev`          | Start the development server                                |
+| `npm run build`        | Generate static files in `dist/`                            |
+| `npm run preview`      | Serve the generated build                                   |
+| `npm run check`        | Run Astro and TypeScript diagnostics                        |
+| `npm run lint`         | Run ESLint                                                  |
+| `npm run format`       | Apply Prettier                                              |
+| `npm run format:check` | Check formatting                                            |
+| `npm run test:unit`    | Run pure project-helper tests                               |
+| `npm run test:visual`  | Compare the production preview with five Chromium baselines |
+| `npm run test:browser` | Test an existing production build                           |
+| `npm run validate`     | Run all checks, build once and test the result              |
 
 ## Content and quality
 
@@ -57,12 +60,18 @@ The filename supplies the case-study route ID. Published entries sort by priorit
 
 Personal content lives in typed data modules shared by the homepage, Experience and Résumé. See [Editing personal content](docs/personal-content.md) for the data locations and where to add the final PDF.
 
-Playwright discovers case-study routes in the production preview and checks publish behavior, screenshots, navigation, keyboard interaction, links, overflow, the CSP and the one-page A4 résumé. Axe checks common WCAG A and AA rules on every page and the open mobile menu. Manual keyboard, zoom and screen-reader testing are still part of reviewing accessibility. See [Testing](docs/testing.md).
+Playwright runs the full behavioral and axe suite in Chromium, smoke tests in Chromium, Firefox and WebKit, and five visual comparisons. Lighthouse CI checks representative routes with a local transfer budget. The browser suite verifies the one-page A4 résumé, including when a downloadable PDF is unavailable. See [Testing](docs/testing.md).
 
 Astro generates CSP hashes for bundled scripts and styles. Vercel configuration adds static security headers. The contact links use email, and fonts are delivered from the site origin. See [Security](docs/security.md).
 
 ## Deployment and remaining work
 
-GitHub Actions runs validation for pull requests and pushes to `main`. Vercel is intended to serve `dist/` through a separate GitHub integration. After connecting hosting, verify the custom 404 response and response headers on the deployed site. A final domain and deployment metadata are future work. Handcrafted Haven links to the original portfolio write-up because its standalone repository is unavailable publicly.
+The GitHub Actions workflow is configured to run validation and Lighthouse CI for pull requests and pushes to `main`. To set up hosting, connect the repository to Vercel, use the Astro preset with Node 26 and serve the `dist/` output from `npm run build`. Set `SITE_URL` to the verified HTTPS origin in the production environment. An unset `SITE_URL` leaves canonicals, absolute social image URLs and the sitemap out of the build.
+
+Follow the [Release checklist](docs/release-checklist.md) for the approved résumé PDF, hosted headers and remaining manual tests. Handcrafted Haven links to the original portfolio write-up because its standalone repository is unavailable publicly.
+
+## License and content rights
+
+The [MIT license](LICENSE) applies to the portfolio software. Résumé text, personal information, photographs and project screenshots may have separate rights or ownership. Confirm permission with the relevant rights holder before reusing those materials.
 
 See [Architecture](docs/architecture.md) and [Decision records](docs/decisions/001-use-astro.md) for the reasoning behind the foundation.

@@ -5,6 +5,11 @@ type NavigationLink = {
 };
 
 const email = "stevenkemendics@gmail.com";
+const emailLink = {
+  label: "Email Steven",
+  href: `mailto:${email}`,
+  display: email,
+};
 const github = "https://github.com/STU6266";
 const linkedin = "https://www.linkedin.com/in/steven-kemendics";
 
@@ -18,6 +23,7 @@ const navigation: readonly NavigationLink[] = [
 
 export const site = {
   name: "Steven Kemendics",
+  repositoryUrl: "https://github.com/STU6266/portfolio",
   role: "Junior Software Developer",
   location: "Vienna, Austria",
   professionalFocus: "Backend systems, APIs and structured data",
@@ -28,8 +34,9 @@ export const site = {
     { name: "German", level: "native" },
     { name: "English", level: "C1" },
   ],
+  emailLink,
   contactLinks: [
-    { label: "Email Steven", href: `mailto:${email}`, display: email },
+    emailLink,
     { label: "GitHub profile", href: github, display: "github.com/STU6266" },
     {
       label: "LinkedIn profile",

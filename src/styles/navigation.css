@@ -107,6 +107,13 @@
     }
   }
 
+  @media (max-width: 46rem) and (scripting: enabled) {
+    /* Reserve the collapsed header height before the navigation module runs. */
+    .menu-toggle[hidden] + nav {
+      display: none;
+    }
+  }
+
   .site-footer {
     border-block-start: 1px solid var(--color-line);
   }
@@ -118,6 +125,19 @@
     gap: var(--space-3);
     padding-block: var(--space-6);
   }
+  @media (max-width: 46rem) {
+    .footer-inner {
+      align-items: start;
+      flex-direction: column;
+    }
+
+    .site-footer ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-4);
+    }
+  }
+
   .footer-inner p {
     color: var(--color-muted);
     font-size: 0.9375rem;

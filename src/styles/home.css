@@ -18,8 +18,23 @@
   .hero-summary {
     max-inline-size: 34rem;
   }
+  .hero-contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-4);
+    margin-block-start: var(--space-4);
+  }
+
+  .hero-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-dark-accent);
+    font-size: 0.875rem;
+  }
+
   .availability {
-    margin-block-start: var(--space-5);
     display: flex;
     align-items: baseline;
     gap: var(--space-2);

@@ -8,3 +8,4 @@
 - Update the relevant tests when behavior changes.
 - Run `npm run validate` on Node 26 before reporting completion.
 - Preserve strict TypeScript and the production security policy. Fix errors at the source.
+- Update visual baselines only for intended changes and review the resulting PNG diffs. Keep preview origins out of production metadata.

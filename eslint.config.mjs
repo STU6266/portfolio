@@ -6,6 +6,7 @@ export default [
   {
     ignores: [
       ".astro/**",
+      ".lighthouseci/**",
       "dist/**",
       "playwright-report/**",
       "test-results/**",

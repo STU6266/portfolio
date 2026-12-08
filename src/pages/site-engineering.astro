@@ -1,6 +1,7 @@
 ---
 import PageIntro from "../components/layout/PageIntro.astro";
 import ArchitectureFlow from "../components/projects/ArchitectureFlow.astro";
+import { site } from "../config/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -22,6 +23,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           edit the repository, so a database, authentication and runtime backend
           services would add maintenance without helping someone read the
           portfolio. A small TypeScript script handles mobile navigation.
+        </p>
+        <p>
+          <a href={site.repositoryUrl}>View the portfolio source on GitHub</a>
         </p>
         <ArchitectureFlow
           title="From source to browser"
