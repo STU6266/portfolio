@@ -16,4 +16,4 @@ The timeline, education, credentials and capabilities components live in `src/co
 
 ## Final résumé PDF
 
-When the final PDF is ready, review its visible content and document metadata for private information. Place the verified file at `public/steven-kemendics-resume.pdf` and add a download link to `/steven-kemendics-resume.pdf` in `src/pages/resume.astro`. Update the browser test to verify the link and response. Keep the HTML résumé available for browsing and printing.
+The download on `/resume` serves `public/steven-kemendics-resume.pdf`. Replace only this public copy after checking the text, links and metadata for private details, including phone numbers. Keep the application copy outside the repository. The printable HTML résumé is maintained separately. Run `npm run validate` to check the download and A4 print layout.

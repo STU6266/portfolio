@@ -26,7 +26,7 @@ export const site = {
   repositoryUrl: "https://github.com/STU6266/portfolio",
   role: "Junior Software Developer",
   location: "Vienna, Austria",
-  professionalFocus: "Backend development, REST APIs and data integration",
+  professionalFocus: "Backend development, REST APIs, data and automation",
   profile:
     "I’m looking for my first software development role. My studies in programming and databases build on years of leading warehouse teams and improving processes.",
   leadershipExperience: "8+ years team leadership",

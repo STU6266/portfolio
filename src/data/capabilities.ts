@@ -2,6 +2,7 @@ import type { CollectionEntry } from "astro:content";
 
 type CapabilityContext =
   | "Project experience"
+  | "Familiarity"
   | "Coursework"
   | "Current learning"
   | "Planned project work";
@@ -70,6 +71,13 @@ export const capabilities: readonly CapabilityGroup[] = [
     title: "Backend development",
     items: [
       {
+        title: "MongoDB and Swagger/OpenAPI",
+        detail:
+          "I encountered MongoDB in Handcrafted Haven, where I helped integrate the team’s work. I used Swagger to explore the endpoints of the Board Game Intelligence API.",
+        context: "Familiarity",
+        projectIds: ["handcrafted-haven"],
+      },
+      {
         title: "Kotlin and Spring Boot",
         detail:
           "I’m learning how a REST endpoint handles requests, checks input and returns errors. I’m also practising database access with PostgreSQL, JDBC and Flyway in a Docker environment.",
@@ -110,9 +118,9 @@ export const capabilities: readonly CapabilityGroup[] = [
         projectIds: ["speed-dungeon", "handcrafted-haven"],
       },
       {
-        title: "Local models and memory limits",
+        title: "AI-assisted development",
         detail:
-          "I’m exploring how to keep coding tasks small enough for a local model.",
+          "I use Codex and OpenCode to work through small coding tasks. I’m exploring how to give local language models enough context to handle one task at a time.",
         context: "Current learning",
       },
     ],

@@ -21,6 +21,10 @@
     font-weight: 700;
   }
 
+  .resume-download {
+    margin-block-start: var(--space-2);
+  }
+
   .resume-contact {
     display: flex;
     flex-wrap: wrap;
@@ -128,7 +132,8 @@
       color: #141920;
     }
 
-    body:has(.resume) :is(.site-header, .site-footer, .skip-link) {
+    body:has(.resume)
+      :is(.site-header, .site-footer, .skip-link, .resume-download) {
       display: none;
     }
 

@@ -14,7 +14,7 @@ const featured = getFeaturedProjects(projects);
 const current = findPublishedProject(projects, site.currentProjectId);
 ---
 
-<BaseLayout description="Steven Kemendics, junior software developer in Vienna, Austria, focused on backend development, REST APIs and data integration.">
+<BaseLayout description="Steven Kemendics, junior software developer in Vienna, Austria, focused on backend development, REST APIs, data integration and automation.">
   <HeroSection hasFocus={Boolean(current)}>
     {current && <CurrentFocus project={current} />}
   </HeroSection>

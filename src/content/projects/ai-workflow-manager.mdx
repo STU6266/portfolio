@@ -55,6 +55,8 @@ I use Flyway migrations to define projects and tasks in PostgreSQL. Tasks store 
 
 ## What I test
 
+GitLab CI runs the JUnit tests with Maven and collects the test reports even when a test fails.
+
 Controller tests cover invalid IDs, missing projects and blank names. Repository tests check that tasks stay within their project and that an outdated update cannot overwrite a newer state. Separate tests check the allowed transitions, including the repair path.
 
 ## Next steps

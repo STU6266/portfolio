@@ -137,7 +137,28 @@ test("experience and résumé share the current role, education and published ev
       .getByRole("region", { name: "Selected projects" })
       .getByRole("link", { name: "AI Workflow Manager" }),
   ).toHaveAttribute("href", "/work/ai-workflow-manager");
-  await expect(resume.locator('a[href$=".pdf" i]')).toHaveCount(0);
+  await expect(
+    resume.getByText("SystemCERT · ISO/IEC 17024 · 2018"),
+  ).toBeVisible();
+  await expect(
+    resume.locator(".credentials-list li").filter({ hasText: "2026" }),
+  ).toHaveCount(3);
+});
+
+test("the public CV downloads as a PDF", async ({ page }) => {
+  await page.goto("/resume");
+  const link = page.getByRole("link", { name: "Download CV (PDF)" });
+  const path = "/steven-kemendics-resume.pdf";
+  await expect(link).toHaveAttribute("href", path);
+  const response = await page.request.get(path);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("application/pdf");
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  const pending = page.waitForEvent("download");
+  await link.click();
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe(path.slice(1));
+  expect(await download.failure()).toBeNull();
 });
 
 test("the résumé prints as one legible A4 page without site chrome", async ({
@@ -145,6 +166,7 @@ test("the résumé prints as one legible A4 page without site chrome", async ({
 }) => {
   await page.goto("/resume");
   await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".resume-download")).toBeHidden();
   await page.evaluate(() => document.fonts.ready);
   await expect(page.getByRole("banner", { includeHidden: true })).toBeHidden();
   await expect(

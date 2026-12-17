@@ -58,9 +58,9 @@ For a production preview, run `npm run build` followed by `npm run preview`. Sto
 
 The filename supplies the case-study route ID. Published entries sort by priority, then by ID. The homepage and Work page use `featured` to select projects, and `site.currentProjectId` selects the homepage focus. Case studies can use a simple architecture flow, one screenshot or a gallery of locally optimized screenshots. See [Adding a project](docs/adding-a-project.md).
 
-Personal content lives in typed data modules shared by the homepage, Experience and Résumé. See [Editing personal content](docs/personal-content.md) for the data locations and where to add the final PDF.
+Personal content lives in typed data modules shared by the homepage, Experience and Résumé. See [Editing personal content](docs/personal-content.md) for the data locations and how to update the public PDF.
 
-Playwright runs the full behavioral and axe suite in Chromium, smoke tests in Chromium, Firefox and WebKit, and five visual comparisons. Lighthouse CI checks representative routes with a local transfer budget. The browser suite verifies the one-page A4 résumé, including when a downloadable PDF is unavailable. See [Testing](docs/testing.md).
+Playwright runs the full behavioral and axe suite in Chromium, smoke tests in Chromium, Firefox and WebKit, and five visual comparisons. Lighthouse CI checks representative routes with a local transfer budget. The browser suite verifies the one-page A4 HTML print layout and the public PDF download. See [Testing](docs/testing.md).
 
 Astro generates CSP hashes for bundled scripts and styles, and the production Render site serves additional HTTP security headers. The contact links use email, and fonts are delivered from the site origin. See [Security](docs/security.md).
 
@@ -68,7 +68,7 @@ Astro generates CSP hashes for bundled scripts and styles, and the production Re
 
 GitHub Actions runs validation and Lighthouse CI for pull requests and pushes to `main`. Production is a Render Static Site that serves the generated `dist/` directory. See [Deployment](docs/deployment.md) for the build settings, environment variables, live checks and redirects from the legacy Express site.
 
-See the [Release checklist](docs/release-checklist.md) for the remaining manual reviews and résumé PDF approval. Handcrafted Haven links to the original portfolio write-up because its standalone repository is unavailable publicly.
+See the [Release checklist](docs/release-checklist.md) for the remaining manual reviews. Handcrafted Haven links to the original portfolio write-up because its standalone repository is unavailable publicly.
 
 ## License and content rights
 

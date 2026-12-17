@@ -12,6 +12,6 @@
 ## Manual review
 
 - [ ] Approve the public experience, education, contact information and case-study content. Verify permission for project screenshots and decide whether the publication needs privacy, ownership or other disclosures.
-- [ ] Add the final approved résumé PDF only after reviewing its content and metadata. The printable HTML résumé can stand on its own. See [Editing personal content](personal-content.md).
+- [x] Review the public résumé PDF and metadata and add the download. The printable HTML résumé can stand on its own. See [Editing personal content](personal-content.md).
 - [ ] Review the visual snapshots and print the HTML résumé in the intended browser.
 - [ ] Check the live site on a phone and in Safari or Firefox. Review keyboard navigation, zoom and reflow, screen-reader announcements, email handoff and external project links.
