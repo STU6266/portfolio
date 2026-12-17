@@ -22,20 +22,27 @@ interface CapabilityGroup {
 
 export const capabilities: readonly CapabilityGroup[] = [
   {
-    title: "Backend & Data",
+    title: "University studies",
     items: [
       {
-        title: "Kotlin, Spring Boot and PostgreSQL",
+        title: "Python, C# and SQL",
         detail:
-          "REST endpoints, JDBC repositories and Flyway migrations. I also used Express and JSON in Filament Finder.",
-        context: "Project experience",
-        projectIds: ["filament-finder", "ai-workflow-manager"],
+          "At BYU–Idaho I studied programming and relational databases. In a team project, I worked on sign-in and access to each user’s reading data with ASP.NET Core and SQLite.",
+        context: "Coursework",
         onResume: true,
       },
+    ],
+  },
+  {
+    title: "Web development",
+    items: [
       {
-        title: "Python and C#",
-        detail: "Programming and relational database coursework at BYU–Idaho.",
-        context: "Coursework",
+        title: "JavaScript, HTML and CSS",
+        detail:
+          "In Speed Dungeon I worked with timers and browser events. Filament Finder uses JavaScript to filter a catalog stored as JSON.",
+        context: "Project experience",
+        projectIds: ["speed-dungeon", "filament-finder"],
+        onResume: true,
       },
     ],
   },
@@ -60,13 +67,13 @@ export const capabilities: readonly CapabilityGroup[] = [
     ],
   },
   {
-    title: "Architecture & Validation",
+    title: "Backend development",
     items: [
       {
-        title: "Validation and separation of responsibilities",
+        title: "Kotlin and Spring Boot",
         detail:
-          "Input validation, task state transitions and tests for stale updates.",
-        context: "Project experience",
+          "I’m learning how a REST endpoint handles requests, checks input and returns errors. I’m also practising database access with PostgreSQL, JDBC and Flyway in a Docker environment.",
+        context: "Current learning",
         projectIds: ["ai-workflow-manager"],
         onResume: true,
       },
@@ -89,7 +96,6 @@ export const capabilities: readonly CapabilityGroup[] = [
         context: "Project experience",
         projectIds: ["unrealdice"],
         portfolioEvidence: true,
-        onResume: true,
       },
     ],
   },

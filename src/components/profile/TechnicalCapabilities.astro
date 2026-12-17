@@ -18,42 +18,55 @@ const groups = capabilities
     items: compact ? items.filter((item) => item.onResume) : items,
   }))
   .filter(({ items }) => items.length);
+const summary = Map.groupBy(
+  groups.flatMap((group) => group.items),
+  (item) => item.context,
+);
 ---
 
 <div
   class:list={["capability-groups", { "capability-groups--compact": compact }]}
 >
-  {groups.map(({ title, items }) => (
-    <div class="capability-group">
-      {!compact && <h3>{title}</h3>}
-      <dl>
-        {items.map((item) => {
-          const links =
-            item.projectIds?.flatMap((id) => {
-              const title = published.get(id);
-              return title ? [{ title, href: projectPath(id) }] : [];
-            }) ?? [];
-          return (
-            <div class="capability-item">
-              <dt>{item.title}</dt>
-              <dd>
-                {!compact && <p class="profile-meta">{item.context}</p>}
-                {!compact && <p>{item.detail}</p>}
-                {(item.portfolioEvidence || links.length > 0) && (
-                  <p class="evidence-links">
-                    {item.portfolioEvidence && (
-                      <a href="/site-engineering">This portfolio</a>
+  {compact
+    ? Array.from(summary, ([context, items]) => (
+        <dl class="capability-group">
+          <div class="capability-item">
+            <dt>{context}</dt>
+            <dd>{items.map((item) => item.title).join(" · ")}</dd>
+          </div>
+        </dl>
+      ))
+    : groups.map(({ title, items }) => (
+        <div class="capability-group">
+          <h3>{title}</h3>
+          <dl>
+            {items.map((item) => {
+              const links =
+                item.projectIds?.flatMap((id) => {
+                  const title = published.get(id);
+                  return title ? [{ title, href: projectPath(id) }] : [];
+                }) ?? [];
+              return (
+                <div class="capability-item">
+                  <dt>{item.title}</dt>
+                  <dd>
+                    <p class="profile-meta">{item.context}</p>
+                    <p>{item.detail}</p>
+                    {(item.portfolioEvidence || links.length > 0) && (
+                      <p class="evidence-links">
+                        {item.portfolioEvidence && (
+                          <a href="/site-engineering">This portfolio</a>
+                        )}
+                        {links.map(({ title, href }) => (
+                          <a {href}>{title}</a>
+                        ))}
+                      </p>
                     )}
-                    {links.map(({ title, href }) => (
-                      <a {href}>{title}</a>
-                    ))}
-                  </p>
-                )}
-              </dd>
-            </div>
-          );
-        })}
-      </dl>
-    </div>
-  ))}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </div>
+      ))}
 </div>

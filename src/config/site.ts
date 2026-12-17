@@ -28,7 +28,7 @@ export const site = {
   location: "Vienna, Austria",
   professionalFocus: "Backend development, REST APIs and data integration",
   profile:
-    "I build REST APIs and database-backed tools. Leading warehouse teams taught me to trace errors to their source and turn recurring problems into checks I can test.",
+    "I’m looking for my first software development role. My studies in programming and databases build on years of leading warehouse teams and improving processes.",
   leadershipExperience: "8+ years team leadership",
   languages: [
     { name: "German", level: "native" },

@@ -114,6 +114,17 @@ test("experience and résumé share the current role, education and published ev
 
   await page.goto("/resume");
   const resume = page.getByRole("main");
+
+  const learning = resume
+    .locator(".capability-item")
+    .filter({ hasText: "Kotlin and Spring Boot" });
+  await expect(learning.getByText("Current learning")).toBeVisible();
+  await expect(
+    resume
+      .locator(".capability-item")
+      .filter({ hasText: "Python, C# and SQL" })
+      .getByText("Coursework"),
+  ).toBeVisible();
   await expect(resume.getByText(currentPosition.role)).toBeVisible();
   await expect(
     resume.getByText("Requirements completed December 2026", { exact: true }),

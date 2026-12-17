@@ -1,6 +1,6 @@
 ---
 title: AI Workflow Manager
-summary: A Kotlin backend for organizing coding tasks and checking which step each task can take next.
+summary: I’m learning Kotlin and Spring Boot by building a backend that tracks coding tasks.
 category: Backend / Workflow automation
 status: in-progress
 statusLabel: In development
@@ -38,7 +38,7 @@ I want to run coding tasks on my own computer, where memory is limited. My first
 
 ## Why verification is a separate step
 
-A coding tool can finish a change while the tests still fail. I designed the task state machine so a running task cannot move straight to passed. It must enter verification first. If a check fails, the workflow can send the task back for repair.
+A coding tool can finish a change while the tests still fail. In this project, a running task cannot move straight to passed. It must enter verification first. If a check fails, the workflow can send the task back for repair.
 
 <ArchitectureFlow
   title="One valid task sequence"
@@ -47,9 +47,9 @@ A coding tool can finish a change while the tests still fail. I designed the tas
 
 The state machine checks whether a transition is allowed. Running the checks and collecting evidence for a decision are separate pieces of work.
 
-## What I implemented
+## How the backend works
 
-The Spring Boot API accepts requests to create, list and retrieve projects. I separated HTTP responses from project validation and database access. A successful creation returns the new project’s location. A blank name returns a validation error.
+The Spring Boot API accepts requests to create, list and retrieve projects. The project separates HTTP responses from validation and database access. A successful creation returns the new project’s location. A blank name returns a validation error.
 
 I use Flyway migrations to define projects and tasks in PostgreSQL. Tasks store acceptance criteria and an explicit sort order. When two tasks have the same priority, their creation time and ID keep the order predictable.
 
