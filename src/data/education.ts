@@ -1,7 +1,7 @@
 interface Degree {
   name: string;
   subject: string;
-  completion: { status: "Completed" | "Expected"; date: string };
+  completion: { status: "Completed" | "Requirements completed"; date: string };
 }
 
 interface UniversityStudy {
@@ -30,9 +30,9 @@ export const university: UniversityStudy = {
       completion: { status: "Completed", date: "2026" },
     },
     {
-      name: "Bachelor’s Degree",
+      name: "Bachelor of Science",
       subject: softwareDevelopment,
-      completion: { status: "Expected", date: "February 2027" },
+      completion: { status: "Requirements completed", date: "December 2026" },
     },
   ],
 };

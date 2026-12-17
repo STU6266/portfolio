@@ -61,7 +61,9 @@ describe("project publishing", () => {
   });
 
   it("uses the entry ID as a single URL segment", () => {
-    expect(projectPath("printtune")).toBe("/work/printtune");
+    expect(projectPath("ai-workflow-manager")).toBe(
+      "/work/ai-workflow-manager",
+    );
     expect(projectPath("demo #1")).toBe("/work/demo%20%231");
   });
 });

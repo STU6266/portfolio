@@ -29,10 +29,10 @@ test("the keyboard menu opens, closes and leads to a case study at a narrow widt
   await work.focus();
   await page.keyboard.press("Enter");
   await page
-    .getByRole("link", { name: "Read the PrintTune case study" })
+    .getByRole("link", { name: "Read the AI Workflow Manager case study" })
     .click();
   await expect(
-    page.getByRole("heading", { name: "PrintTune", exact: true }),
+    page.getByRole("heading", { name: "AI Workflow Manager", exact: true }),
   ).toBeVisible();
 
   const overview = page.getByRole("heading", { name: "Overview", exact: true });

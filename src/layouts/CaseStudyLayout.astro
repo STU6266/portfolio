@@ -29,21 +29,26 @@ const { project } = Astro.props;
         <StatusBadge status={project.status} label={project.statusLabel} />
         <p>{project.role}</p>
       </div>
-      <div class="actions">
-        {project.links.live && (
-          <ButtonLink href={project.links.live}>
-            Open {project.title}
-          </ButtonLink>
-        )}
-        {project.links.github && (
-          <ButtonLink
-            href={project.links.github}
-            variant={project.links.live ? "secondary" : "primary"}
-          >
-            {project.links.githubLabel ?? `${project.title} on GitHub`}
-          </ButtonLink>
-        )}
-      </div>
+      {project.privateSource && (
+        <p class="page-summary">Source code is private.</p>
+      )}
+      {(project.links.live || project.links.github) && (
+        <div class="actions">
+          {project.links.live && (
+            <ButtonLink href={project.links.live}>
+              Open {project.title}
+            </ButtonLink>
+          )}
+          {project.links.github && (
+            <ButtonLink
+              href={project.links.github}
+              variant={project.links.live ? "secondary" : "primary"}
+            >
+              {project.links.githubLabel ?? `${project.title} on GitHub`}
+            </ButtonLink>
+          )}
+        </div>
+      )}
     </div>
   </header>
   <div class="container case-grid section-space">

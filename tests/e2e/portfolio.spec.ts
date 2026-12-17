@@ -3,14 +3,14 @@ import { site } from "../../src/config/site";
 import { projectPath } from "../../src/lib/projects";
 import { test } from "../published-routes";
 
-test("homepage exposes selected work and the full PrintTune case study without hover", async ({
+test("homepage exposes selected work and the full AI Workflow Manager case study without hover", async ({
   page,
 }) => {
   await page.goto("/");
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "I build practical software systems for real-world problems.",
+      name: "I build APIs and tools for everyday work.",
     }),
   ).toBeVisible();
   await expect(
@@ -33,28 +33,35 @@ test("homepage exposes selected work and the full PrintTune case study without h
     page.getByRole("link", { name: "Work", exact: true }),
   ).toHaveAttribute("aria-current", "page");
   await page
-    .getByRole("link", { name: "Read the PrintTune case study" })
+    .getByRole("link", { name: "Read the AI Workflow Manager case study" })
     .click();
-  await expect(page).toHaveURL(/\/work\/printtune\/?$/);
+  await expect(page).toHaveURL(/\/work\/ai-workflow-manager\/?$/);
   await expect(
-    page.getByRole("heading", { level: 1, name: "PrintTune" }),
+    page.getByRole("heading", { level: 1, name: "AI Workflow Manager" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Safety Boundaries" }),
+    page.getByRole("heading", { name: "Why verification is a separate step" }),
   ).toBeVisible();
   const flow = page.getByRole("figure", {
-    name: "Implemented printer workspace flow",
+    name: "One valid task sequence",
   });
   await expect(flow.getByRole("listitem")).toHaveText([
-    "React workspace UI",
-    "Typed preload and Electron IPC",
-    "Printer application services",
-    "Repository interfaces",
-    "Local SQLite storage",
+    "Pending",
+    "Ready",
+    "Running",
+    "Verifying",
+    "Passed",
   ]);
+  await expect(page.getByText("Source code is private.")).toBeVisible();
+  await expect(page.locator("main header a[href^='http']")).toHaveCount(0);
+});
+
+test("old case study bookmarks lead to the work index", async ({ page }) => {
+  await page.goto("/work/printtune/");
+  await expect(page).toHaveURL(/\/work\/?$/);
   await expect(
-    page.getByRole("link", { name: "PrintTune on GitHub" }),
-  ).toHaveAttribute("href", "https://github.com/STU6266/PrintTune");
+    page.getByRole("heading", { level: 1, name: "Work" }),
+  ).toBeVisible();
 });
 
 test("keyboard users can skip from the header to the main content", async ({
@@ -312,7 +319,11 @@ test("each published case study has a heading, project details and HTTPS project
       .evaluateAll((anchors) =>
         anchors.map((anchor) => anchor.getAttribute("href") ?? ""),
       );
-    expect(links.length, route).toBeGreaterThan(0);
+    if (!links.length) {
+      await expect(
+        page.locator("main header").getByText("Source code is private."),
+      ).toBeVisible();
+    }
     for (const link of links) expect(new URL(link).protocol).toBe("https:");
   }
   await page.goto("/work/unrealdice");

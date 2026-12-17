@@ -25,15 +25,15 @@ export const capabilities: readonly CapabilityGroup[] = [
     title: "Backend & Data",
     items: [
       {
-        title: "REST APIs and structured data",
+        title: "Kotlin, Spring Boot and PostgreSQL",
         detail:
-          "Express JSON persistence, relational schema design and SQLite repositories.",
+          "REST endpoints, JDBC repositories and Flyway migrations. I also used Express and JSON in Filament Finder.",
         context: "Project experience",
-        projectIds: ["filament-finder", "printtune"],
+        projectIds: ["filament-finder", "ai-workflow-manager"],
         onResume: true,
       },
       {
-        title: "Python, C# and PostgreSQL",
+        title: "Python and C#",
         detail: "Programming and relational database coursework at BYU–Idaho.",
         context: "Coursework",
       },
@@ -45,9 +45,9 @@ export const capabilities: readonly CapabilityGroup[] = [
       {
         title: "TypeScript and React",
         detail:
-          "A local-first desktop workspace and an offline-capable web app.",
+          "Reusable dice groups, local roll history and validated JSON backups.",
         context: "Project experience",
-        projectIds: ["printtune", "unrealdice"],
+        projectIds: ["unrealdice"],
         onResume: true,
       },
       {
@@ -65,17 +65,17 @@ export const capabilities: readonly CapabilityGroup[] = [
       {
         title: "Validation and separation of responsibilities",
         detail:
-          "Validated backup imports, typed Electron IPC and declarative knowledge packages.",
+          "Input validation, task state transitions and tests for stale updates.",
         context: "Project experience",
-        projectIds: ["unrealdice", "printtune"],
+        projectIds: ["ai-workflow-manager"],
         onResume: true,
       },
       {
-        title: "Search and local AI guidance",
+        title: "Local AI orchestration",
         detail:
-          "FTS5 search and an Ollama-backed advisory flow are planned for PrintTune.",
+          "I plan to pass one task at a time to a local coding model and check the result before continuing.",
         context: "Planned project work",
-        projectIds: ["printtune"],
+        projectIds: ["ai-workflow-manager"],
       },
     ],
   },
@@ -104,9 +104,9 @@ export const capabilities: readonly CapabilityGroup[] = [
         projectIds: ["speed-dungeon", "handcrafted-haven"],
       },
       {
-        title: "Backend workflows and API design",
+        title: "Local models and memory limits",
         detail:
-          "Developing through Software Development studies and personal projects.",
+          "I’m exploring how to keep coding tasks small enough for a local model.",
         context: "Current learning",
       },
     ],

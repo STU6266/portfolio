@@ -36,6 +36,7 @@ const projects = defineCollection({
       stack: z.array(text).min(1),
       demonstrates: z.array(text).min(1),
       focusSteps: z.array(text).min(2).optional(),
+      privateSource: z.boolean().default(false),
       links: z.object({
         github: projectLink.optional(),
         githubLabel: text.optional(),
@@ -62,10 +63,14 @@ const projects = defineCollection({
       ])
       .refine(
         (project) =>
-          project.draft || Boolean(project.links.github || project.links.live),
+          project.privateSource
+            ? !project.links.github
+            : project.draft ||
+              Boolean(project.links.github || project.links.live),
         {
           path: ["links"],
-          message: "Published projects require at least one link.",
+          message:
+            "Private source must omit GitHub links. Other published projects need a source or demo link.",
         },
       );
   },

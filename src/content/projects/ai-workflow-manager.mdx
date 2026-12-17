@@ -1,0 +1,62 @@
+---
+title: AI Workflow Manager
+summary: A Kotlin backend for organizing coding tasks and checking which step each task can take next.
+category: Backend / Workflow automation
+status: in-progress
+statusLabel: In development
+year: 2026
+role: Backend development
+featured: true
+priority: 1
+draft: false
+stack:
+  - Kotlin
+  - Spring Boot
+  - PostgreSQL
+  - Flyway
+  - Docker
+  - JDBC
+demonstrates:
+  - REST API design
+  - Database migrations
+  - Task state transitions
+  - Repository and controller tests
+focusSteps:
+  - Create a project
+  - Store tasks in order
+  - Check state transitions
+privateSource: true
+links: {}
+heroVariant: architecture
+---
+
+import ArchitectureFlow from "../../components/projects/ArchitectureFlow.astro";
+
+## Overview
+
+I want to run coding tasks on my own computer, where memory is limited. My first step was to build a backend that records what each task needs to achieve and tracks its progress. The workflow rules work independently of any AI model.
+
+## Why verification is a separate step
+
+A coding tool can finish a change while the tests still fail. I designed the task state machine so a running task cannot move straight to passed. It must enter verification first. If a check fails, the workflow can send the task back for repair.
+
+<ArchitectureFlow
+  title="One valid task sequence"
+  steps={["Pending", "Ready", "Running", "Verifying", "Passed"]}
+/>
+
+The state machine checks whether a transition is allowed. Running the checks and collecting evidence for a decision are separate pieces of work.
+
+## What I implemented
+
+The Spring Boot API accepts requests to create, list and retrieve projects. I separated HTTP responses from project validation and database access. A successful creation returns the new project’s location. A blank name returns a validation error.
+
+I use Flyway migrations to define projects and tasks in PostgreSQL. Tasks store acceptance criteria and an explicit sort order. When two tasks have the same priority, their creation time and ID keep the order predictable.
+
+## What I test
+
+Controller tests cover invalid IDs, missing projects and blank names. Repository tests check that tasks stay within their project and that an outdated update cannot overwrite a newer state. Separate tests check the allowed transitions, including the repair path.
+
+## Next steps
+
+I plan to give a local model one task at a time and measure how much context it needs. Model integration, automated execution and independent verification are still planned.

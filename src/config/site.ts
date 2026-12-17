@@ -26,9 +26,9 @@ export const site = {
   repositoryUrl: "https://github.com/STU6266/portfolio",
   role: "Junior Software Developer",
   location: "Vienna, Austria",
-  professionalFocus: "Backend systems, APIs and structured data",
+  professionalFocus: "Backend development, REST APIs and data integration",
   profile:
-    "My background is in operations and team leadership. I build practical software around structured data, reliable workflows and clear handoffs.",
+    "I build REST APIs and database-backed tools. Leading warehouse teams taught me to trace errors to their source and turn recurring problems into checks I can test.",
   leadershipExperience: "8+ years team leadership",
   languages: [
     { name: "German", level: "native" },
@@ -44,6 +44,6 @@ export const site = {
       display: "linkedin.com/in/steven-kemendics",
     },
   ],
-  currentProjectId: "printtune",
+  currentProjectId: "ai-workflow-manager",
   navigation,
 };

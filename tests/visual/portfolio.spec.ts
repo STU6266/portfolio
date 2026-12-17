@@ -5,8 +5,8 @@ const views = [
   { name: "home-mobile", path: "/", width: 390, height: 844 },
   { name: "work-desktop", path: "/work", width: 1440, height: 1000 },
   {
-    name: "printtune-desktop",
-    path: "/work/printtune",
+    name: "ai-workflow-manager-desktop",
+    path: "/work/ai-workflow-manager",
     width: 1440,
     height: 1000,
   },

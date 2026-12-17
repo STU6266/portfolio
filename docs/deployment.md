@@ -29,6 +29,6 @@ Set the custom frame, MIME type, referrer and permissions headers under **Header
 
 ## Legacy redirects
 
-The [old Render website](https://steven-portfolio-fuw2.onrender.com/) serves permanent HTTP 301 redirects from its public portfolio pages to the fixed production origin. For example, `/projects` redirects to `/work`, `/projects/printtune` to `/work/printtune`, and the old job detail pages to `/experience`. Obsolete demo and project pages without a corresponding page redirect to the homepage.
+The [old Render website](https://steven-portfolio-fuw2.onrender.com/) serves permanent HTTP 301 redirects from its public portfolio pages to the fixed production origin. For example, `/projects` redirects to `/work`, and the old job detail pages to `/experience`. The retired PrintTune URL on the static site forwards visitors to the Work index. Obsolete demo and project pages without a corresponding page redirect to the homepage.
 
 The old host still serves its legal disclosure at `/impressum` and its uptime check at `/health`. The legacy Express app owns the redirect mappings. See the [complete route map](https://github.com/STU6266/portfolio-pro#legacy-routes).

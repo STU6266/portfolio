@@ -4,11 +4,11 @@ A portfolio for Steven Kemendics, a junior software developer based in Vienna, A
 
 [Live portfolio](https://portfolio-2a6d.onrender.com/) · [Site Engineering](https://portfolio-2a6d.onrender.com/site-engineering/) · [GitHub repository](https://github.com/STU6266/portfolio)
 
-The site includes five case studies, Experience and technical capabilities, About, a printable HTML résumé, and a short explanation of how the site is built. PrintTune is the current homepage focus.
+The site includes five case studies, Experience and technical capabilities, About, a printable HTML résumé, and a short explanation of how the site is built. AI Workflow Manager is the current homepage focus.
 
 ## Layered Systems
 
-The design connects software boundaries, FDM printing layers and operational workflows. A dark technical hero uses CSS layer lines and a compact PrintTune data flow. Warm content surfaces, a fact strip and project metadata provide a quieter reading area. Manrope and IBM Plex Mono are self-hosted through Astro's Fonts API.
+The design connects software boundaries, FDM printing layers and operational workflows. A dark technical hero uses CSS layer lines and the steps in a task workflow. Warm content surfaces, a fact strip and project metadata provide a quieter reading area. Manrope and IBM Plex Mono are self-hosted through Astro's Fonts API.
 
 ## Architecture
 

@@ -116,7 +116,7 @@ test("experience and résumé share the current role, education and published ev
   const resume = page.getByRole("main");
   await expect(resume.getByText(currentPosition.role)).toBeVisible();
   await expect(
-    resume.getByText("Expected February 2027", { exact: true }),
+    resume.getByText("Requirements completed December 2026", { exact: true }),
   ).toBeVisible();
   await expect(
     resume.getByText("German — native · English — C1"),
@@ -124,8 +124,8 @@ test("experience and résumé share the current role, education and published ev
   await expect(
     resume
       .getByRole("region", { name: "Selected projects" })
-      .getByRole("link", { name: "PrintTune" }),
-  ).toHaveAttribute("href", "/work/printtune");
+      .getByRole("link", { name: "AI Workflow Manager" }),
+  ).toHaveAttribute("href", "/work/ai-workflow-manager");
   await expect(resume.locator('a[href$=".pdf" i]')).toHaveCount(0);
 });
 
